@@ -75,7 +75,7 @@ Subscription fees are generally non-refundable, and no refunds or credits are gi
 
 If a payment fails, we will notify you by email and retry the charge [PLACEHOLDER: number and timing of payment retries]. Please update your payment method in your account settings to avoid interruption.
 
-If payment is not received within [PLACEHOLDER: grace period after a failed payment], we may suspend access to the Service. During suspension, your data is retained but you and your team members cannot use the Service and your clients may be unable to access the client portal. If payment is not received within [PLACEHOLDER: period after suspension before cancellation], we may cancel your subscription and your account will be treated as cancelled under Section 10.
+If payment is not received within [PLACEHOLDER: grace period after a failed payment], we may suspend access to the Service. During suspension, your data is retained but you and your team members cannot use the Service and your clients may be unable to access the client portal. If payment is not received within [PLACEHOLDER: period after suspension before cancellation], we may cancel your subscription and your account will be treated as cancelled under Section 11.
 
 ## 9. Price Changes
 
