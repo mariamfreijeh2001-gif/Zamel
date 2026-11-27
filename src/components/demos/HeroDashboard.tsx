@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Bell, Search } from "lucide-react";
 import type { DashboardDemo, FeaturePreview } from "@/content/types";
 import { isRtl, type AppLocale } from "@/i18n/routing";
 import { cn, toneClasses, toneDot } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
+import { useAutoplay } from "@/lib/useAutoplay";
 
 interface Props {
   locale: AppLocale;
@@ -15,12 +16,17 @@ interface Props {
 }
 
 const tabKeys = ["overview", "clients", "projects", "invoices", "calendar"] as const;
+const AUTOPLAY_MS = 4200;
 type TabKey = (typeof tabKeys)[number];
 
 export function HeroDashboard({ locale, data, previews }: Props) {
   const [tab, setTab] = useState<TabKey>("overview");
   const [mounted, setMounted] = useState(false);
   const [highlight, setHighlight] = useState(0);
+  const [userPaused, setUserPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const autoplay = useAutoplay(rootRef, userPaused || hovered);
   const id = useId();
   const t = useTranslations("ui");
 
@@ -32,8 +38,16 @@ export function HeroDashboard({ locale, data, previews }: Props) {
     return () => window.clearInterval(interval);
   }, [data.activity.length]);
 
+  // Step through the dashboard sections while nobody is interacting with it.
+  useEffect(() => {
+    if (!autoplay) return;
+    const timer = window.setTimeout(() => setTab((current) => tabKeys[(tabKeys.indexOf(current) + 1) % tabKeys.length]!), AUTOPLAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [autoplay, tab]);
+
   const rtl = isRtl(locale);
   const selectTab = (next: TabKey) => {
+    setUserPaused(true);
     setTab(next);
     document.getElementById(`${id}-tab-${next}`)?.focus();
   };
@@ -42,7 +56,7 @@ export function HeroDashboard({ locale, data, previews }: Props) {
   const invoices = previews.find((p) => p.slug === "invoicing");
 
   return (
-    <div className="relative" dir={rtl ? "rtl" : "ltr"}>
+    <div className="relative" dir={rtl ? "rtl" : "ltr"} ref={rootRef} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setUserPaused(true)}>
       <div className="surface overflow-hidden bg-white shadow-lift ring-forest-900/10">
         {/* Window chrome */}
         <div className="flex items-center justify-between gap-3 border-b border-forest-900/8 bg-cream-100 px-4 py-2.5">
@@ -80,7 +94,7 @@ export function HeroDashboard({ locale, data, previews }: Props) {
                   aria-selected={selected}
                   aria-controls={`${id}-panel-${key}`}
                   tabIndex={selected ? 0 : -1}
-                  onClick={() => setTab(key)}
+                  onClick={() => selectTab(key)}
                   onKeyDown={(e) => {
                     const idx = tabKeys.indexOf(key);
                     // In RTL the horizontal arrows are mirrored.
@@ -101,11 +115,14 @@ export function HeroDashboard({ locale, data, previews }: Props) {
                     }
                   }}
                   className={cn(
-                    "shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-start text-xs font-medium transition-colors",
+                    "relative shrink-0 overflow-hidden whitespace-nowrap rounded-lg px-3 py-1.5 text-start text-xs font-medium transition-colors",
                     selected ? "bg-forest-900 text-cream-50" : "text-ink-500 hover:bg-forest-900/5 hover:text-forest-900",
                   )}
                 >
                   {label}
+                  {selected && autoplay ? (
+                    <span key={tab} className="absolute inset-x-0 bottom-0 h-0.5 origin-start animate-grow-x bg-mint-400" style={{ animationDuration: `${AUTOPLAY_MS}ms`, animationTimingFunction: "linear" }} aria-hidden="true" />
+                  ) : null}
                 </button>
               );
             })}
@@ -113,6 +130,7 @@ export function HeroDashboard({ locale, data, previews }: Props) {
 
           {/* Content */}
           <div className="min-h-[360px] p-4 sm:p-5">
+            <div key={tab} className="animate-fade-up" style={{ animationDuration: "420ms" }}>
             <div role="tabpanel" id={`${id}-panel-overview`} aria-labelledby={`${id}-tab-overview`} hidden={tab !== "overview"}>
               <div className="flex items-end justify-between">
                 <div>
@@ -220,6 +238,7 @@ export function HeroDashboard({ locale, data, previews }: Props) {
                   </li>
                 ))}
               </ul>
+            </div>
             </div>
           </div>
         </div>

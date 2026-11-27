@@ -145,6 +145,11 @@ html[lang="ar"] {
   }
 }
 
+@keyframes journey-ring {
+  from { stroke-dashoffset: 138; }
+  to { stroke-dashoffset: 0; }
+}
+
 @layer utilities {
   /* Scroll reveal: content is fully visible by default (no JS / crawlers / reduced motion).
      Only when JS runs and the user accepts motion do we hide and reveal. */

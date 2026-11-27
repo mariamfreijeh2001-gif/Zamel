@@ -14,6 +14,8 @@
     "openMenu": "فتح القائمة",
     "home": "الرئيسية",
     "stageOf": "المرحلة {current} من {total}",
-    "optional": "اختياري"
+    "optional": "اختياري",
+    "play": "تشغيل",
+    "pause": "إيقاف مؤقت"
   }
 }

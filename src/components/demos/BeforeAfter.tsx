@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, MessageSquare, Table2, BellRing, FileQuestion, HelpCircle } from "lucide-react";
 import type { BeforeAfterDemo } from "@/content/types";
 import type { AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
+import { useAutoplay } from "@/lib/useAutoplay";
 
 const scattered = [
   { x: "4%", y: "8%", r: "-5deg" },
@@ -19,9 +20,20 @@ const beforeIcons = [MessageSquare, Table2, BellRing, FileQuestion, HelpCircle];
 
 export function BeforeAfter({ locale, data }: { locale: AppLocale; data: BeforeAfterDemo }) {
   const [after, setAfter] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const autoplay = useAutoplay(rootRef, userPaused);
+
+  // Cycle between the scattered and organized states while the demo is on screen.
+  useEffect(() => {
+    if (!autoplay) return;
+    const delay = after ? 4200 : 2600;
+    const timer = window.setTimeout(() => setAfter((v) => !v), delay);
+    return () => window.clearTimeout(timer);
+  }, [autoplay, after]);
 
   return (
-    <div className="reveal">
+    <div className="reveal" ref={rootRef}>
       <div className="mx-auto mb-6 flex w-fit items-center gap-1 rounded-full bg-cream-200 p-1" role="group" aria-label={data.hint}>
         {[
           { key: false, label: data.beforeLabel },
@@ -31,7 +43,10 @@ export function BeforeAfter({ locale, data }: { locale: AppLocale; data: BeforeA
             key={String(opt.key)}
             type="button"
             aria-pressed={after === opt.key}
-            onClick={() => setAfter(opt.key)}
+            onClick={() => {
+              setUserPaused(true);
+              setAfter(opt.key);
+            }}
             className={cn(
               "rounded-full px-4 py-2 text-sm font-semibold transition-all",
               after === opt.key ? "bg-forest-900 text-cream-50 shadow-soft" : "text-ink-500 hover:text-forest-900",
