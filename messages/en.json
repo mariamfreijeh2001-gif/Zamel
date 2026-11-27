@@ -1,0 +1,19 @@
+{
+  "ui": {
+    "skipToContent": "Skip to content",
+    "breadcrumb": "Breadcrumb",
+    "mainNavigation": "Main navigation",
+    "footerNavigation": "Footer navigation",
+    "languageSwitcher": "Switch language",
+    "tabList": "Product areas",
+    "journeyStages": "Client journey stages",
+    "previewFor": "Preview for {name}",
+    "dashboardNav": "Dashboard sections",
+    "toggleBeforeAfter": "Show the workspace with Zameel",
+    "closeMenu": "Close menu",
+    "openMenu": "Open menu",
+    "home": "Home",
+    "stageOf": "Stage {current} of {total}",
+    "optional": "optional"
+  }
+}

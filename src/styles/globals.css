@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #f7f7f2;
+  --color-fg: #202523;
+  --font-sans: var(--font-en), system-ui, sans-serif;
+  color-scheme: light;
+}
+
+html[lang="ar"] {
+  --font-sans: var(--font-ar), var(--font-en), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  html[lang="ar"] body {
+    font-feature-settings: normal;
+    letter-spacing: 0;
+  }
+  html[lang="ar"] .tracking-tight,
+  html[lang="ar"] .tracking-tighter,
+  html[lang="ar"] [class*="text-display"] {
+    letter-spacing: 0 !important;
+  }
+  html[lang="ar"] [class*="text-display"] {
+    line-height: 1.25;
+  }
+  ::selection {
+    @apply bg-mint-300 text-forest-900;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-forest-600 ring-offset-2 ring-offset-cream;
+  }
+  h1, h2, h3, h4 {
+    @apply text-forest-900;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-forest-600;
+  }
+  html[lang="ar"] .eyebrow {
+    @apply tracking-normal text-sm;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-200 ease-out focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-forest-900 text-cream-50 hover:bg-forest-700 active:translate-y-px;
+  }
+  .btn-secondary {
+    @apply btn border border-forest-900/15 bg-white/70 text-forest-900 hover:border-forest-900/40 hover:bg-white active:translate-y-px;
+  }
+  .btn-ghost {
+    @apply btn text-forest-900 hover:bg-forest-900/5;
+  }
+  .btn-light {
+    @apply btn bg-cream-50 text-forest-900 hover:bg-mint-100 active:translate-y-px;
+  }
+  .btn-mint {
+    @apply btn bg-mint-300 text-forest-900 hover:bg-mint-400 active:translate-y-px;
+  }
+  .card {
+    @apply rounded-3xl border border-forest-900/8 bg-white/80 shadow-soft;
+  }
+  .surface {
+    @apply rounded-3xl bg-white/70 ring-1 ring-forest-900/8;
+  }
+  .prose-zameel {
+    @apply text-ink-700 leading-relaxed;
+  }
+  .prose-zameel h2 {
+    @apply mt-10 mb-4 text-display-sm font-bold;
+  }
+  .prose-zameel h3 {
+    @apply mt-8 mb-3 text-xl font-semibold;
+  }
+  .prose-zameel p {
+    @apply mb-5;
+  }
+  .prose-zameel ul {
+    @apply mb-5 list-disc space-y-2 ps-6;
+  }
+  .prose-zameel ol {
+    @apply mb-5 list-decimal space-y-2 ps-6;
+  }
+  .prose-zameel li > p {
+    @apply mb-0;
+  }
+  .prose-zameel a {
+    @apply font-medium text-forest-700 underline decoration-mint-500 decoration-2 hover:decoration-forest-700;
+  }
+  .prose-zameel strong {
+    @apply font-semibold text-ink-900;
+  }
+  .prose-zameel blockquote {
+    @apply my-6 border-s-4 border-mint-400 ps-5 italic text-ink-500;
+  }
+  .prose-zameel table {
+    @apply my-6 w-full border-collapse text-sm;
+  }
+  .prose-zameel th,
+  .prose-zameel td {
+    @apply border border-ink-100 px-3 py-2 text-start align-top;
+  }
+  .prose-zameel th {
+    @apply bg-cream-200 font-semibold;
+  }
+  .prose-zameel hr {
+    @apply my-8 border-ink-100;
+  }
+  .prose-zameel code {
+    @apply rounded bg-cream-200 px-1.5 py-0.5 text-[0.9em];
+  }
+  .placeholder-mark {
+    @apply rounded bg-amber-100 px-1 text-amber-600;
+  }
+}
+
+@layer utilities {
+  /* Scroll reveal: content is fully visible by default (no JS / crawlers / reduced motion).
+     Only when JS runs and the user accepts motion do we hide and reveal. */
+  html.js .reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  html.js .reveal {
+    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .reveal:not(.is-visible) {
+      opacity: 1;
+      transform: none;
+    }
+    html.js .reveal {
+      transition: none;
+    }
+    *, ::before, ::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(17, 45, 41, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17, 45, 41, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .flip-rtl {
+    @apply rtl:-scale-x-100;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}

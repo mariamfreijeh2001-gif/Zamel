@@ -1,0 +1,19 @@
+{
+  "ui": {
+    "skipToContent": "انتقل إلى المحتوى",
+    "breadcrumb": "مسار التنقل",
+    "mainNavigation": "التنقل الرئيسي",
+    "footerNavigation": "روابط التذييل",
+    "languageSwitcher": "تبديل اللغة",
+    "tabList": "أقسام المنتج",
+    "journeyStages": "مراحل رحلة العميل",
+    "previewFor": "معاينة {name}",
+    "dashboardNav": "أقسام لوحة التحكم",
+    "toggleBeforeAfter": "عرض مساحة العمل مع زميل",
+    "closeMenu": "إغلاق القائمة",
+    "openMenu": "فتح القائمة",
+    "home": "الرئيسية",
+    "stageOf": "المرحلة {current} من {total}",
+    "optional": "اختياري"
+  }
+}
