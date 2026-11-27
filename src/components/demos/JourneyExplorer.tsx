@@ -4,7 +4,7 @@ import { useId, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Mail, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { JourneyDemo, JourneyStage } from "@/content/types";
-import type { AppLocale } from "@/i18n/routing";
+import { isRtl, type AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 
@@ -14,6 +14,7 @@ export function JourneyExplorer({ locale, data, headingLevel = "h3" }: { locale:
   const t = useTranslations("ui");
   const touchX = useRef<number | null>(null);
   const total = data.stages.length;
+  const rtl = isRtl(locale);
 
   const go = (index: number, focus = false) => {
     const next = (index + total) % total;
@@ -39,12 +40,21 @@ export function JourneyExplorer({ locale, data, headingLevel = "h3" }: { locale:
                   tabIndex={selected ? 0 : -1}
                   onClick={() => go(i)}
                   onKeyDown={(e) => {
-                    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+                    // In RTL the horizontal arrows are mirrored.
+                    const forward = e.key === "ArrowDown" || e.key === (rtl ? "ArrowLeft" : "ArrowRight");
+                    const backward = e.key === "ArrowUp" || e.key === (rtl ? "ArrowRight" : "ArrowLeft");
+                    if (forward) {
                       e.preventDefault();
                       go(i + 1, true);
-                    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+                    } else if (backward) {
                       e.preventDefault();
                       go(i - 1, true);
+                    } else if (e.key === "Home") {
+                      e.preventDefault();
+                      go(0, true);
+                    } else if (e.key === "End") {
+                      e.preventDefault();
+                      go(total - 1, true);
                     }
                   }}
                   className={cn(
@@ -84,7 +94,7 @@ export function JourneyExplorer({ locale, data, headingLevel = "h3" }: { locale:
           const dx = (e.changedTouches[0]?.clientX ?? touchX.current) - touchX.current;
           touchX.current = null;
           if (Math.abs(dx) < 48) return;
-          const forward = locale === "ar" ? dx > 0 : dx < 0;
+          const forward = rtl ? dx > 0 : dx < 0;
           go(active + (forward ? 1 : -1));
         }}
       >

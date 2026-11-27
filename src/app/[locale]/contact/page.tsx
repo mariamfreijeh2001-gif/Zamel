@@ -38,10 +38,10 @@ export default async function ContactPage({ params }: { params: LocaleParams }) 
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mint-100 text-forest-700">
                     <Icon name={t.icon ?? "sparkles"} className="h-5 w-5" />
                   </span>
-                  <span>
+                  <div>
                     <h2 className="text-base font-bold text-forest-900">{t.title}</h2>
                     <p className="mt-1 text-sm text-ink-500">{t.description}</p>
-                  </span>
+                  </div>
                 </li>
               ))}
             </ul>

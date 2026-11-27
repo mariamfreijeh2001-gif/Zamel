@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { CheckCircle2, AlertCircle } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { FormContent } from "@/content/types";
@@ -23,6 +23,12 @@ export function LeadForm({ locale, content, source, heading }: Props) {
   const id = useId();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // The form is replaced by the confirmation: move focus so keyboard / screen-reader users are not dropped on <body>.
+  useEffect(() => {
+    if (status === "success") successRef.current?.focus();
+  }, [status]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -70,7 +76,7 @@ export function LeadForm({ locale, content, source, heading }: Props) {
 
   if (status === "success") {
     return (
-      <div role="status" className="rounded-3xl bg-mint-50 p-8 text-center ring-1 ring-mint-300">
+      <div ref={successRef} tabIndex={-1} role="status" className="rounded-3xl bg-mint-50 p-8 text-center ring-1 ring-mint-300">
         <CheckCircle2 className="mx-auto h-10 w-10 text-forest-700" aria-hidden="true" />
         <h3 className="mt-4 text-xl font-bold text-forest-900">{content.successTitle}</h3>
         <p className="mt-2 text-ink-500">{content.successText}</p>
@@ -80,7 +86,7 @@ export function LeadForm({ locale, content, source, heading }: Props) {
 
   const field = (name: string) =>
     cn(
-      "mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-300 focus:border-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-600/30",
+      "mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus:border-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-600/30",
       errors[name] ? "border-coral" : "border-ink-100",
     );
 
@@ -146,12 +152,23 @@ export function LeadForm({ locale, content, source, heading }: Props) {
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           {content.businessTypes.map((bt) => (
             <label key={bt.value} className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-ink-100 bg-white px-3.5 py-2.5 text-sm text-ink-700 has-[:checked]:border-forest-600 has-[:checked]:bg-mint-50">
-              <input type="radio" name="businessType" value={bt.value} className="h-4 w-4 accent-forest-900" />
+              <input
+                type="radio"
+                name="businessType"
+                value={bt.value}
+                className="h-4 w-4 accent-forest-900"
+                aria-invalid={Boolean(errors.businessType)}
+                aria-describedby={errors.businessType ? `${id}-businessType-err` : undefined}
+              />
               {bt.label}
             </label>
           ))}
         </div>
-        {errors.businessType ? <p className="mt-1 text-xs text-coral-600">{errors.businessType}</p> : null}
+        {errors.businessType ? (
+          <p id={`${id}-businessType-err`} className="mt-1 text-xs text-coral-600">
+            {errors.businessType}
+          </p>
+        ) : null}
       </fieldset>
       <div>
         <label htmlFor={`${id}-message`} className="text-sm font-medium text-ink-900">
@@ -165,7 +182,13 @@ export function LeadForm({ locale, content, source, heading }: Props) {
         <input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <label className="flex items-start gap-2.5 text-sm text-ink-700">
-        <input type="checkbox" name="consent" className="mt-0.5 h-4 w-4 accent-forest-900" aria-invalid={Boolean(errors.consent)} />
+        <input
+          type="checkbox"
+          name="consent"
+          className="mt-0.5 h-4 w-4 accent-forest-900"
+          aria-invalid={Boolean(errors.consent)}
+          aria-describedby={errors.consent ? `${id}-consent-err` : undefined}
+        />
         <span>
           {content.consent}{" "}
           <Link href="/legal/privacy" className="font-medium text-forest-700 underline decoration-mint-400 underline-offset-4">
@@ -173,7 +196,11 @@ export function LeadForm({ locale, content, source, heading }: Props) {
           </Link>
         </span>
       </label>
-      {errors.consent ? <p className="-mt-2 text-xs text-coral-600">{errors.consent}</p> : null}
+      {errors.consent ? (
+        <p id={`${id}-consent-err`} className="-mt-2 text-xs text-coral-600">
+          {errors.consent}
+        </p>
+      ) : null}
       {status === "error" ? (
         <div role="alert" className="flex items-start gap-2.5 rounded-xl bg-coral-100 px-4 py-3 text-sm text-coral-600">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />

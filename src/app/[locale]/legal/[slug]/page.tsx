@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
+import { siteName, siteNameAr } from "@/lib/site";
 import { extractHeadings, getLegalDoc, getLegalSlugs } from "@/lib/markdown";
 import { formatDate } from "@/lib/utils";
 import { resolveLocale, resolveLocaleForMetadata, type SlugParams } from "@/lib/page";
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: SlugParams }): Prom
   if (!r) return {};
   const doc = getLegalDoc(r.locale, slug);
   if (!doc) return {};
-  return buildMetadata({ locale: r.locale, path: `/legal/${slug}`, title: `${doc.title} | ${r.locale === "ar" ? "زميل" : "Zameel"}`, description: doc.description });
+  return buildMetadata({ locale: r.locale, path: `/legal/${slug}`, title: `${doc.title} | ${r.locale === "ar" ? siteNameAr : siteName}`, description: doc.description });
 }
 
 export default async function LegalDocPage({ params }: { params: SlugParams }) {

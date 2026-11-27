@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import { Check, MessageSquare, Table2, BellRing, FileQuestion, HelpCircle } from "lucide-react";
 import type { BeforeAfterDemo } from "@/content/types";
 import type { AppLocale } from "@/i18n/routing";
@@ -19,7 +19,6 @@ const beforeIcons = [MessageSquare, Table2, BellRing, FileQuestion, HelpCircle];
 
 export function BeforeAfter({ locale, data }: { locale: AppLocale; data: BeforeAfterDemo }) {
   const [after, setAfter] = useState(false);
-  const id = useId();
 
   return (
     <div className="reveal">
@@ -74,11 +73,11 @@ export function BeforeAfter({ locale, data }: { locale: AppLocale; data: BeforeA
             return (
               <li
                 key={i}
-                id={`${id}-chip-${i}`}
                 className="absolute w-[48%] max-w-[300px] transition-all duration-700 ease-out sm:w-[46%]"
                 style={
                   after
-                    ? { insetInlineStart: "50%", top: `${72 + i * 58}px`, transform: "translateX(-50%) rotate(0deg)", width: "min(84%, 360px)", maxWidth: "360px" }
+                    ? // Physical `left` + translateX(-50%) centres the chip in both LTR and RTL.
+                      { left: "50%", top: `${72 + i * 58}px`, transform: "translateX(-50%) rotate(0deg)", width: "min(84%, 360px)", maxWidth: "360px" }
                     : { insetInlineStart: pos.x, top: pos.y, transform: `rotate(${pos.r})` }
                 }
               >

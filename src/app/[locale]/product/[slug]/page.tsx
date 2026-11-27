@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { featureSlugs, getFeature } from "@/content";
 import { buildMetadata, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, signupUrl } from "@/lib/site";
 import { resolveLocale, resolveLocaleForMetadata, type SlugParams } from "@/lib/page";
 import { PageHero } from "@/components/sections/PageHero";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -16,7 +16,6 @@ import { FeatureCard } from "@/components/sections/Cards";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Logo } from "@/components/ui/Logo";
 import { cn, toneClasses } from "@/lib/utils";
-import { signupUrl } from "@/lib/site";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => featureSlugs.map((slug) => ({ locale, slug })));
@@ -97,10 +96,10 @@ export default async function FeaturePage({ params }: { params: SlugParams }) {
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mint-100 text-forest-700">
                     <Icon name={cap.icon ?? feature.icon} className="h-5 w-5" />
                   </span>
-                  <span>
+                  <div>
                     <h3 className="text-base font-bold text-forest-900">{cap.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-ink-500">{cap.description}</p>
-                  </span>
+                  </div>
                 </li>
               ))}
             </ul>

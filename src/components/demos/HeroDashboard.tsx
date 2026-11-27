@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Bell, Search } from "lucide-react";
 import type { DashboardDemo, FeaturePreview } from "@/content/types";
-import type { AppLocale } from "@/i18n/routing";
+import { isRtl, type AppLocale } from "@/i18n/routing";
 import { cn, toneClasses, toneDot } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 
@@ -32,11 +32,17 @@ export function HeroDashboard({ locale, data, previews }: Props) {
     return () => window.clearInterval(interval);
   }, [data.activity.length]);
 
+  const rtl = isRtl(locale);
+  const selectTab = (next: TabKey) => {
+    setTab(next);
+    document.getElementById(`${id}-tab-${next}`)?.focus();
+  };
+
   const clients = previews.find((p) => p.slug === "client-management");
   const invoices = previews.find((p) => p.slug === "invoicing");
 
   return (
-    <div className="relative" dir={locale === "ar" ? "rtl" : "ltr"}>
+    <div className="relative" dir={rtl ? "rtl" : "ltr"}>
       <div className="surface overflow-hidden bg-white shadow-lift ring-forest-900/10">
         {/* Window chrome */}
         <div className="flex items-center justify-between gap-3 border-b border-forest-900/8 bg-cream-100 px-4 py-2.5">
@@ -77,16 +83,21 @@ export function HeroDashboard({ locale, data, previews }: Props) {
                   onClick={() => setTab(key)}
                   onKeyDown={(e) => {
                     const idx = tabKeys.indexOf(key);
-                    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+                    // In RTL the horizontal arrows are mirrored.
+                    const forward = e.key === "ArrowDown" || e.key === (rtl ? "ArrowLeft" : "ArrowRight");
+                    const backward = e.key === "ArrowUp" || e.key === (rtl ? "ArrowRight" : "ArrowLeft");
+                    if (forward) {
                       e.preventDefault();
-                      const next = tabKeys[(idx + 1) % tabKeys.length]!;
-                      setTab(next);
-                      document.getElementById(`${id}-tab-${next}`)?.focus();
-                    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+                      selectTab(tabKeys[(idx + 1) % tabKeys.length]!);
+                    } else if (backward) {
                       e.preventDefault();
-                      const prev = tabKeys[(idx - 1 + tabKeys.length) % tabKeys.length]!;
-                      setTab(prev);
-                      document.getElementById(`${id}-tab-${prev}`)?.focus();
+                      selectTab(tabKeys[(idx - 1 + tabKeys.length) % tabKeys.length]!);
+                    } else if (e.key === "Home") {
+                      e.preventDefault();
+                      selectTab(tabKeys[0]);
+                    } else if (e.key === "End") {
+                      e.preventDefault();
+                      selectTab(tabKeys[tabKeys.length - 1]!);
                     }
                   }}
                   className={cn(

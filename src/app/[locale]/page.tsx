@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import { hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
-import { routing } from "@/i18n/routing";
-import { getContent } from "@/content";
+import { localeStaticParams, resolveLocale, resolveLocaleForMetadata, type LocaleParams } from "@/lib/page";
 import { buildMetadata, faqJsonLd, softwareApplicationJsonLd } from "@/lib/seo";
 import { signupUrl } from "@/lib/site";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -19,20 +15,16 @@ import { FaqAccordion } from "@/components/demos/FaqAccordion";
 import { ItemGrid, SolutionCard } from "@/components/sections/Cards";
 import { FinalCta } from "@/components/sections/FinalCta";
 
-type Params = Promise<{ locale: string }>;
+export const generateStaticParams = localeStaticParams;
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) return {};
-  const { home } = getContent(locale);
-  return buildMetadata({ locale, path: "/", title: home.meta.title, description: home.meta.description });
+export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
+  const r = await resolveLocaleForMetadata(params);
+  if (!r) return {};
+  return buildMetadata({ locale: r.locale, path: "/", title: r.content.home.meta.title, description: r.content.home.meta.description });
 }
 
-export default async function HomePage({ params }: { params: Params }) {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
-  setRequestLocale(locale);
-  const c = getContent(locale);
+export default async function HomePage({ params }: { params: LocaleParams }) {
+  const { locale, content: c } = await resolveLocale(params);
   const { home } = c;
   const getStartedHref = signupUrl ?? "/get-started";
 

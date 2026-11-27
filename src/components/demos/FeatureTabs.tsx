@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import type { AppLocale } from "@/i18n/routing";
+import { isRtl, type AppLocale } from "@/i18n/routing";
 import type { Feature, FeaturePreview } from "@/content/types";
 import { cn, toneClasses } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
@@ -21,8 +21,10 @@ export function FeatureTabs({ locale, features, previews }: Props) {
   const id = useId();
   const t = useTranslations("ui");
 
-  const move = (delta: number) => {
-    const next = (active + delta + features.length) % features.length;
+  const rtl = isRtl(locale);
+
+  const select = (index: number) => {
+    const next = (index + features.length) % features.length;
     setActive(next);
     document.getElementById(`${id}-tab-${next}`)?.focus();
   };
@@ -42,18 +44,21 @@ export function FeatureTabs({ locale, features, previews }: Props) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               onKeyDown={(e) => {
-                if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+                // In RTL the horizontal arrows are mirrored.
+                const forward = e.key === "ArrowDown" || e.key === (rtl ? "ArrowLeft" : "ArrowRight");
+                const backward = e.key === "ArrowUp" || e.key === (rtl ? "ArrowRight" : "ArrowLeft");
+                if (forward) {
                   e.preventDefault();
-                  move(1);
-                } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+                  select(active + 1);
+                } else if (backward) {
                   e.preventDefault();
-                  move(-1);
+                  select(active - 1);
                 } else if (e.key === "Home") {
                   e.preventDefault();
-                  setActive(0);
+                  select(0);
                 } else if (e.key === "End") {
                   e.preventDefault();
-                  setActive(features.length - 1);
+                  select(features.length - 1);
                 }
               }}
               className={cn(
@@ -62,7 +67,7 @@ export function FeatureTabs({ locale, features, previews }: Props) {
               )}
             >
               <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors", selected ? "bg-mint-300 text-forest-900" : "bg-mint-100 text-forest-700")}>
-                <Icon name={f.icon} className="h-4.5 w-4.5 h-[18px] w-[18px]" />
+                <Icon name={f.icon} className="h-[18px] w-[18px]" />
               </span>
               <span className="min-w-0">
                 <span className="block whitespace-nowrap text-sm font-semibold lg:whitespace-normal">{f.name}</span>
