@@ -157,7 +157,6 @@ export function LeadForm({ locale, content, source, heading }: Props) {
                 name="businessType"
                 value={bt.value}
                 className="h-4 w-4 accent-forest-900"
-                aria-invalid={Boolean(errors.businessType)}
                 aria-describedby={errors.businessType ? `${id}-businessType-err` : undefined}
               />
               {bt.label}

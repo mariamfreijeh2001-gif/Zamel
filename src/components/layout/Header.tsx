@@ -28,6 +28,8 @@ export function Header({ locale, nav, features, solutions }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const menuButtons = useRef<Partial<Record<Exclude<MenuKey, null>, HTMLButtonElement | null>>>({});
+  const mobileButtonRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<number | null>(null);
 
   const getStartedHref = signupUrl ?? "/get-started";
@@ -57,8 +59,14 @@ export function Header({ locale, nav, features, solutions }: HeaderProps) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key !== "Escape") return;
+      // Return focus to the control that opened the panel so it is not dropped on <body>.
+      if (open) {
+        menuButtons.current[open]?.focus();
         setOpen(null);
+      }
+      if (mobileOpen) {
+        mobileButtonRef.current?.focus();
         setMobileOpen(false);
       }
     };
@@ -71,7 +79,7 @@ export function Header({ locale, nav, features, solutions }: HeaderProps) {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onClick);
     };
-  }, []);
+  }, [open, mobileOpen]);
 
   const scheduleClose = useCallback(() => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
@@ -83,11 +91,19 @@ export function Header({ locale, nav, features, solutions }: HeaderProps) {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
+  // Close a mega panel when keyboard focus leaves it (WCAG 1.4.13 dismissible).
+  const closeOnFocusOut = (e: React.FocusEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(null);
+  };
+
   const menuButton = (key: Exclude<MenuKey, null>, label: string, activePrefix: string) => (
     <button
       type="button"
+      ref={(el) => {
+        menuButtons.current[key] = el;
+      }}
       aria-expanded={open === key}
-      aria-haspopup="true"
+      aria-controls={`${key}-menu`}
       onClick={() => setOpen(open === key ? null : key)}
       onMouseEnter={() => {
         cancelClose();
@@ -133,10 +149,10 @@ export function Header({ locale, nav, features, solutions }: HeaderProps) {
 
         {/* Desktop navigation */}
         <div className="hidden items-center gap-0.5 lg:flex">
-          <div className="relative" onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
+          <div className="relative" onMouseEnter={cancelClose} onMouseLeave={scheduleClose} onBlur={closeOnFocusOut}>
             {menuButton("product", nav.product, "/product")}
             {open === "product" ? (
-              <MegaPanel>
+              <MegaPanel id="product-menu">
                 <div className="grid grid-cols-[1.1fr_2fr] gap-6">
                   <div className="rounded-2xl bg-forest-900 p-6 text-cream-50">
                     <p className="eyebrow text-mint-300">{nav.productMenuTitle}</p>
@@ -168,10 +184,10 @@ export function Header({ locale, nav, features, solutions }: HeaderProps) {
             ) : null}
           </div>
 
-          <div className="relative" onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
+          <div className="relative" onMouseEnter={cancelClose} onMouseLeave={scheduleClose} onBlur={closeOnFocusOut}>
             {menuButton("solutions", nav.solutions, "/solutions")}
             {open === "solutions" ? (
-              <MegaPanel narrow>
+              <MegaPanel id="solutions-menu" narrow>
                 <p className="eyebrow mb-1 px-3">{nav.solutionsMenuTitle}</p>
                 <p className="mb-3 px-3 text-sm text-ink-500">{nav.solutionsMenuDescription}</p>
                 <ul className="grid gap-1" role="list">
@@ -193,10 +209,10 @@ export function Header({ locale, nav, features, solutions }: HeaderProps) {
           {plainLink("/how-it-works", nav.howItWorks)}
           {plainLink("/pricing", nav.pricing)}
 
-          <div className="relative" onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
+          <div className="relative" onMouseEnter={cancelClose} onMouseLeave={scheduleClose} onBlur={closeOnFocusOut}>
             {menuButton("resources", nav.resources, "/resources")}
             {open === "resources" ? (
-              <MegaPanel narrow>
+              <MegaPanel id="resources-menu" narrow>
                 <ul className="grid gap-1" role="list">
                   {nav.resourcesMenu.map((r) => (
                     <li key={r.href}>
@@ -232,6 +248,7 @@ export function Header({ locale, nav, features, solutions }: HeaderProps) {
           )}
           <button
             type="button"
+            ref={mobileButtonRef}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full text-forest-900 hover:bg-forest-900/5 lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -273,13 +290,15 @@ export function Header({ locale, nav, features, solutions }: HeaderProps) {
             ))}
           </MobileGroup>
           <ul className="divide-y divide-forest-900/8 border-b border-forest-900/8" role="list">
-            {[
-              ["/how-it-works", nav.howItWorks],
-              ["/pricing", nav.pricing],
-              ["/about", nav.about],
-            ].map(([href, label]) => (
+            {(
+              [
+                ["/how-it-works", nav.howItWorks],
+                ["/pricing", nav.pricing],
+                ["/about", nav.about],
+              ] as const
+            ).map(([href, label]) => (
               <li key={href}>
-                <Link href={href as string} className="block py-3.5 text-base font-semibold text-forest-900">
+                <Link href={href} className="block py-3.5 text-base font-semibold text-forest-900">
                   {label}
                 </Link>
               </li>
@@ -316,9 +335,10 @@ export function Header({ locale, nav, features, solutions }: HeaderProps) {
   );
 }
 
-function MegaPanel({ children, narrow = false }: { children: React.ReactNode; narrow?: boolean }) {
+function MegaPanel({ id, children, narrow = false }: { id: string; children: React.ReactNode; narrow?: boolean }) {
   return (
     <div
+      id={id}
       className={cn(
         "absolute start-0 top-full z-50 pt-2 animate-fade-up",
         narrow ? "w-[22rem]" : "w-[46rem]",

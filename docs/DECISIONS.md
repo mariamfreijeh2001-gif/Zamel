@@ -33,7 +33,11 @@ Items that require owner approval or information before the site can go live as 
 | 15 | WhatsApp, email, calendar integrations | Roadmap only, not advertised |
 | 16 | Client self-booking, data export formats, import tooling | "Planned", to be confirmed on release |
 | 17 | Security measures and certifications to publish | Only non-technical commitments; publish after independent review |
-| 18 | Supported currency list | Currently lists GCC currencies plus EGP, LBP, USD, EUR; confirm against the product |
+| 18 | Supported currency list | Currently lists GCC currencies plus EGP, LBP, USD, EUR as provisional; confirm against the product |
+| 18a | Client portal branding: pricing lists it under Business only while portal copy treats it as standard | Align plan tiers or copy |
+| 18b | Proposal "viewed" tracking is described plainly in several places | Confirm the mechanism or soften before general availability |
+| 18c | Service commitments (two-business-day replies, Arabic/English support, priority onboarding) | Confirm staffing |
+| 18d | Naming HoneyBook in the FAQ (competitor trademark) | Legal/brand sign-off |
 
 ## Brand and site operations
 

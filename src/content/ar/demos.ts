@@ -5,7 +5,7 @@ export const dashboard: DashboardDemo = {
   nav: ["نظرة عامة", "العملاء", "المشاريع", "الفواتير", "التقويم"],
   title: "نظرة عامة على أعمالك",
   subtitle: "الثلاثاء، 3 مارس",
-  liveLabel: "مباشر",
+  liveLabel: "معاينة",
   stats: [
     { label: "مشاريع نشطة", value: "12", delta: "+2 هذا الشهر" },
     { label: "استفسارات جديدة", value: "08", delta: "3 بانتظار الرد" },
