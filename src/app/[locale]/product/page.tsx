@@ -36,7 +36,7 @@ export default async function ProductIndexPage({ params }: { params: LocaleParam
       />
       <Section tone="cream" size="sm" className="pt-0">
         <div className="reveal">
-          <FeatureTabs locale={locale} features={c.features} previews={c.featurePreviews} />
+          <FeatureTabs locale={locale} features={c.features} previews={c.featurePreviews} headingLevel="h2" />
         </div>
       </Section>
       <Section tone="white" size="lg" labelledBy="all-features-heading">

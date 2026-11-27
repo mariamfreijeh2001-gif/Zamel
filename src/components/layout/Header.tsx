@@ -28,6 +28,7 @@ export function Header({ locale, nav, features, solutions }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const menuButtons = useRef<Partial<Record<Exclude<MenuKey, null>, HTMLButtonElement | null>>>({});
   const mobileButtonRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<number | null>(null);
@@ -59,6 +60,27 @@ export function Header({ locale, nav, features, solutions }: HeaderProps) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Keep keyboard focus inside the header while the mobile drawer is open (body scroll is locked).
+      if (e.key === "Tab" && mobileOpen && headerRef.current) {
+        const focusable = Array.from(
+          headerRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'),
+        ).filter((el) => el.offsetParent !== null);
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+        const active = document.activeElement;
+        if (!headerRef.current.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && active === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first.focus();
+        }
+        return;
+      }
       if (e.key !== "Escape") return;
       // Return focus to the control that opened the panel so it is not dropped on <body>.
       if (open) {
@@ -136,6 +158,7 @@ export function Header({ locale, nav, features, solutions }: HeaderProps) {
 
   return (
     <header
+      ref={headerRef}
       className={cn(
         "sticky top-0 z-50 border-b transition-colors duration-300",
         // No backdrop-filter while the mobile panel is open: it would become the containing block for the fixed panel.

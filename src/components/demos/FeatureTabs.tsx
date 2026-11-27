@@ -14,9 +14,12 @@ interface Props {
   locale: AppLocale;
   features: Feature[];
   previews: FeaturePreview[];
+  /** Heading level for the active panel title; "h2" when the tabs sit directly under the page h1. */
+  headingLevel?: "h2" | "h3";
 }
 
-export function FeatureTabs({ locale, features, previews }: Props) {
+export function FeatureTabs({ locale, features, previews, headingLevel = "h3" }: Props) {
+  const Heading = headingLevel;
   const [active, setActive] = useState(0);
   const id = useId();
   const t = useTranslations("ui");
@@ -31,7 +34,7 @@ export function FeatureTabs({ locale, features, previews }: Props) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)] lg:gap-10">
-      <div role="tablist" aria-label={t("tabList")} aria-orientation="vertical" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 no-scrollbar lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0">
+      <div role="tablist" aria-label={t("tabList")} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 no-scrollbar lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0">
         {features.map((f, i) => {
           const selected = i === active;
           return (
@@ -103,7 +106,7 @@ export function FeatureTabs({ locale, features, previews }: Props) {
                 </div>
               </div>
               <div className="mt-6">
-                <h3 className="text-display-sm font-bold">{f.heading}</h3>
+                <Heading className="text-display-sm font-bold">{f.heading}</Heading>
                 <p className="mt-3 text-ink-500 leading-relaxed">{f.summary}</p>
                 <Link href={`/product/${f.slug}`} className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700 hover:text-forest-900">
                   <span className="underline decoration-mint-400 decoration-2 underline-offset-4">{f.ctaLabel}</span>

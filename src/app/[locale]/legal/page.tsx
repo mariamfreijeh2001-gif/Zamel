@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { localeStaticParams, resolveLocale, resolveLocaleForMetadata, type LocaleParams } from "@/lib/page";
 import { PageHero } from "@/components/sections/PageHero";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -16,10 +18,16 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 }
 
 export default async function LegalIndexPage({ params }: { params: LocaleParams }) {
-  const { content: c } = await resolveLocale(params);
+  const { locale, content: c } = await resolveLocale(params);
   const l = c.legal;
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: c.common.breadcrumbHome, url: absoluteUrl(`/${locale}`) },
+          { name: l.heading, url: absoluteUrl(`/${locale}/legal`) },
+        ])}
+      />
       <PageHero heading={l.heading} description={l.description} breadcrumbs={<Breadcrumbs items={[{ label: c.common.breadcrumbHome, href: "/" }, { label: l.heading }]} />} />
       <Section tone="cream" size="sm" className="pt-0">
         <ul className="mx-auto grid max-w-3xl gap-4" role="list">

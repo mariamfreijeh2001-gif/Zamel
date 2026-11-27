@@ -33,8 +33,9 @@ const solutionArt: Record<Solution["slug"], string> = {
   "small-businesses": "from-mint-100 via-mint-50 to-cream-50",
 };
 
-export function SolutionCard({ solution, ctaLabel, index = 0 }: { solution: Solution; ctaLabel: string; index?: number }) {
+export function SolutionCard({ solution, ctaLabel, index = 0, headingLevel = "h3" }: { solution: Solution; ctaLabel: string; index?: number; headingLevel?: "h2" | "h3" }) {
   const dark = solution.slug === "agencies";
+  const Heading = headingLevel;
   return (
     <Link
       href={`/solutions/${solution.slug}`}
@@ -47,7 +48,7 @@ export function SolutionCard({ solution, ctaLabel, index = 0 }: { solution: Solu
         </span>
         <SolutionVignette slug={solution.slug} dark={dark} />
       </div>
-      <h3 className={cn("relative text-xl font-bold", dark ? "text-cream-50" : "text-forest-900")}>{solution.name}</h3>
+      <Heading className={cn("relative text-xl font-bold", dark ? "text-cream-50" : "text-forest-900")}>{solution.name}</Heading>
       <p className={cn("relative mt-2 flex-1 text-sm leading-relaxed", dark ? "text-cream-100/75" : "text-ink-500")}>{solution.summary}</p>
       <span className={cn("relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold", dark ? "text-mint-300" : "text-forest-900")}>
         {ctaLabel} {solution.name}

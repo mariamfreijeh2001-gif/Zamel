@@ -68,7 +68,7 @@ export function HeroDashboard({ locale, data, previews }: Props) {
 
         <div className="grid md:grid-cols-[150px_1fr]">
           {/* Sidebar / tabs */}
-          <div role="tablist" aria-label={t("dashboardNav")} aria-orientation="vertical" className="flex gap-1 overflow-x-auto border-b border-forest-900/8 bg-cream-50 p-2 no-scrollbar md:flex-col md:border-b-0 md:border-e md:p-3">
+          <div role="tablist" aria-label={t("dashboardNav")} className="flex gap-1 overflow-x-auto border-b border-forest-900/8 bg-cream-50 p-2 no-scrollbar md:flex-col md:border-b-0 md:border-e md:p-3">
             {data.nav.map((label, i) => {
               const key = tabKeys[i] ?? "overview";
               const selected = tab === key;

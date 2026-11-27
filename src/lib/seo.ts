@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { AppLocale } from "@/i18n/routing";
-import { absoluteUrl, localizedAlternates, ogLocale, siteName, siteNameAr, siteUrl } from "./site";
+import { absoluteUrl, localizedAlternates, ogLocale, siteName, siteNameAr, siteUrl, socialLinks } from "./site";
 
 interface BuildMetadataOptions {
   locale: AppLocale;
@@ -56,6 +56,7 @@ export function buildMetadata({
 type JsonLd = Record<string, unknown>;
 
 export function organizationJsonLd(locale: AppLocale): JsonLd {
+  const sameAs = Object.values(socialLinks).filter((u): u is string => Boolean(u));
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -67,6 +68,7 @@ export function organizationJsonLd(locale: AppLocale): JsonLd {
       locale === "ar"
         ? "منصة لإدارة الأعمال والعملاء مصممة للمستقلين والوكالات وشركات الخدمات في الشرق الأوسط."
         : "A business and client management platform designed for freelancers, agencies and service businesses in the Middle East.",
+    ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }
 
@@ -144,7 +146,8 @@ export function articleJsonLd(input: {
     inLanguage: input.locale,
     keywords: input.keywords.join(", "),
     mainEntityOfPage: input.url,
-    author: { "@type": "Organization", name: siteName },
+    image: [absoluteUrl(`/og/${input.locale}.png`)],
+    author: { "@type": "Organization", name: siteName, url: `${siteUrl}/${input.locale}` },
     publisher: { "@type": "Organization", name: siteName, logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg") } },
   };
 }

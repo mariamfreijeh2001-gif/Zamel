@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { buildMetadata } from "@/lib/seo";
-import { siteName, siteNameAr } from "@/lib/site";
+import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import { absoluteUrl, siteName, siteNameAr } from "@/lib/site";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { extractHeadings, getLegalDoc, getLegalSlugs } from "@/lib/markdown";
 import { formatDate } from "@/lib/utils";
 import { resolveLocale, resolveLocaleForMetadata, type SlugParams } from "@/lib/page";
@@ -33,6 +34,13 @@ export default async function LegalDocPage({ params }: { params: SlugParams }) {
   const headings = extractHeadings(doc.body);
   return (
     <article className="bg-cream">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: c.common.breadcrumbHome, url: absoluteUrl(`/${locale}`) },
+          { name: l.heading, url: absoluteUrl(`/${locale}/legal`) },
+          { name: doc.title, url: absoluteUrl(`/${locale}/legal/${doc.slug}`) },
+        ])}
+      />
       <Container className="pb-20 pt-10 sm:pt-14">
         <Breadcrumbs items={[{ label: c.common.breadcrumbHome, href: "/" }, { label: l.heading, href: "/legal" }, { label: doc.title }]} />
         <div className="mx-auto mt-8 grid max-w-5xl gap-10 lg:grid-cols-[minmax(0,1fr)_240px]">

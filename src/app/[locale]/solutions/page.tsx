@@ -36,7 +36,7 @@ export default async function SolutionsIndexPage({ params }: { params: LocalePar
       <Section tone="cream" size="sm" className="pt-0">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {c.solutions.map((s, i) => (
-            <SolutionCard key={s.slug} solution={s} ctaLabel={c.common.exploreSolution} index={i} />
+            <SolutionCard key={s.slug} solution={s} ctaLabel={c.common.exploreSolution} index={i} headingLevel="h2" />
           ))}
         </div>
       </Section>

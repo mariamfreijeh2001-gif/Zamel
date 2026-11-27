@@ -23,10 +23,45 @@ function clean(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
+const MAX_BODY_BYTES = 16 * 1024;
+const RATE_LIMIT = { max: 10, windowMs: 10 * 60 * 1000 };
+// Best-effort per-instance limiter. Add an edge/upstream rate limit for multi-instance deployments.
+const hits = new Map<string, { count: number; reset: number }>();
+
+function clientKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  return (forwarded?.split(",")[0] ?? request.headers.get("x-real-ip") ?? "unknown").trim();
+}
+
+function rateLimited(key: string): boolean {
+  const now = Date.now();
+  const entry = hits.get(key);
+  if (!entry || entry.reset < now) {
+    hits.set(key, { count: 1, reset: now + RATE_LIMIT.windowMs });
+    if (hits.size > 5000) {
+      for (const [k, v] of hits) if (v.reset < now) hits.delete(k);
+    }
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > RATE_LIMIT.max;
+}
+
 export async function POST(request: Request) {
+  const declared = Number(request.headers.get("content-length") ?? 0);
+  if (declared > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "too_large" }, { status: 413 });
+  }
+  if (rateLimited(clientKey(request))) {
+    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+  }
   let body: Partial<LeadPayload>;
   try {
-    body = (await request.json()) as Partial<LeadPayload>;
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "too_large" }, { status: 413 });
+    }
+    body = JSON.parse(raw) as Partial<LeadPayload>;
   } catch {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }
