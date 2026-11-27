@@ -13,6 +13,8 @@ import { CtaLink } from "@/components/ui/CtaLink";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { FeatureCard, ItemGrid } from "@/components/sections/Cards";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { Timeline } from "@/components/sections/Timeline";
+import { SnapshotStats } from "@/components/sections/SnapshotStats";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => solutionSlugs.map((slug) => ({ locale, slug })));
@@ -96,6 +98,21 @@ export default async function SolutionPage({ params }: { params: SlugParams }) {
             </li>
           ))}
         </ol>
+      </Section>
+
+      <Section tone="cream" size="lg" labelledBy="day-heading">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <div>
+            <h2 id="day-heading" className="reveal text-display-md font-bold">
+              {solution.dayInLife.heading}
+            </h2>
+            <p className="reveal mt-4 text-ink-500">{solution.dayInLife.description}</p>
+            <Timeline items={solution.dayInLife.items} className="mt-10" />
+          </div>
+          <div className="lg:sticky lg:top-24">
+            <SnapshotStats locale={locale} data={solution.snapshot} />
+          </div>
+        </div>
       </Section>
 
       <Section tone="mint" size="lg" labelledBy="solution-modules-heading">

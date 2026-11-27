@@ -1,7 +1,7 @@
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Link } from "@/i18n/navigation";
-import { slugify } from "@/lib/markdown";
+import { slugify } from "@/lib/slug";
 
 function textOf(children: React.ReactNode): string {
   if (typeof children === "string") return children;

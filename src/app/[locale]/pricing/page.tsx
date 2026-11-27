@@ -10,6 +10,7 @@ import { CtaLink } from "@/components/ui/CtaLink";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { FaqAccordion } from "@/components/demos/FaqAccordion";
 import { LeadForm } from "@/components/demos/LeadForm";
+import { ComparisonTable } from "@/components/sections/ComparisonTable";
 import { cn } from "@/lib/utils";
 
 export const generateStaticParams = localeStaticParams;
@@ -75,7 +76,11 @@ export default async function PricingPage({ params }: { params: LocaleParams }) 
         </div>
       </Section>
 
-      <Section tone="white" size="lg" id="request-pricing" labelledBy="request-pricing-heading" className="scroll-mt-20">
+      <Section tone="white" size="lg" labelledBy="compare-heading">
+        <ComparisonTable data={p.comparison} tiers={p.tiers} />
+      </Section>
+
+      <Section tone="cream" size="lg" id="request-pricing" labelledBy="request-pricing-heading" className="scroll-mt-20">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div className="reveal">
             <p className="eyebrow">{p.eyebrow}</p>
@@ -90,7 +95,7 @@ export default async function PricingPage({ params }: { params: LocaleParams }) 
         </div>
       </Section>
 
-      <Section tone="cream" size="md" labelledBy="pricing-faq-heading">
+      <Section tone="white" size="md" labelledBy="pricing-faq-heading">
         <div className="mx-auto max-w-3xl">
           <SectionHeading id="pricing-faq-heading" heading={p.faqHeading} />
           <div className="reveal mt-8">

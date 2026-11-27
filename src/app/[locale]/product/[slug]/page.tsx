@@ -14,6 +14,8 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { FaqAccordion } from "@/components/demos/FaqAccordion";
 import { FeatureCard } from "@/components/sections/Cards";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { BeforeAfterList } from "@/components/sections/BeforeAfterList";
+import { DocumentPreview } from "@/components/sections/DocumentPreview";
 import { Logo } from "@/components/ui/Logo";
 import { cn, toneClasses } from "@/lib/utils";
 
@@ -118,6 +120,17 @@ export default async function FeaturePage({ params }: { params: SlugParams }) {
             </li>
           ))}
         </ol>
+      </Section>
+
+      {/* Without / with */}
+      <Section tone="cream" size="lg" labelledBy="comparison-heading">
+        <BeforeAfterList heading={feature.comparison.heading} description={feature.comparison.description} rows={feature.comparison.rows} beforeLabel={c.beforeAfter.beforeLabel} afterLabel={c.beforeAfter.afterLabel} />
+        {feature.slug === "proposals" || feature.slug === "contracts" || feature.slug === "invoicing" ? (
+          <div className="mt-14">
+            <DocumentPreview locale={locale} slug={feature.slug} sample={c.journey.sample} />
+            <p className="mt-4 text-center text-xs text-ink-400">{c.common.illustrativePreview}</p>
+          </div>
+        ) : null}
       </Section>
 
       {/* Connects */}

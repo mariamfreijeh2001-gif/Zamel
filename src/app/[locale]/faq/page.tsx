@@ -6,7 +6,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Section } from "@/components/ui/Section";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { FaqAccordion } from "@/components/demos/FaqAccordion";
+import { SearchableFaq } from "@/components/demos/SearchableFaq";
 import { FinalCta } from "@/components/sections/FinalCta";
 
 export const generateStaticParams = localeStaticParams;
@@ -34,13 +34,8 @@ export default async function FaqPage({ params }: { params: LocaleParams }) {
       />
       <PageHero eyebrow={f.eyebrow} heading={f.heading} description={f.description} breadcrumbs={<Breadcrumbs items={[{ label: c.common.breadcrumbHome, href: "/" }, { label: f.eyebrow }]} />} />
       <Section tone="cream" size="sm" className="pt-0">
-        <div className="mx-auto max-w-3xl space-y-12">
-          {f.groups.map((group) => (
-            <div key={group.title} className="reveal">
-              <h2 className="mb-5 text-display-sm font-bold">{group.title}</h2>
-              <FaqAccordion items={group.items} />
-            </div>
-          ))}
+        <div className="mx-auto max-w-3xl">
+          <SearchableFaq groups={f.groups} searchLabel={f.searchLabel} searchPlaceholder={f.searchPlaceholder} noResults={f.noResults} />
         </div>
       </Section>
       <FinalCta heading={f.cta.heading} description={f.cta.description} primary={f.cta.primary} primaryHref="/contact" />

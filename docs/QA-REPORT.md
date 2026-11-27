@@ -50,6 +50,12 @@ Targets from the brief (Performance 90+, Accessibility 95+, SEO 95+, LCP ≤ 2.5
 | Code quality and accessibility | RTL bug in the before/after animation fixed; mega menus close on focus-out and return focus on Escape; RTL-aware arrow keys plus Home/End in all tab patterns; form error associations; mobile-menu focus trap; lead API rate limit (10 per 10 min per IP) and 16 KB body cap. All 82 internal URLs crawl with 200. |
 | Technical SEO | All 82 URLs verified for unique titles, canonical, hreflang, JSON-LD validity and single h1; meta lengths tightened with target keywords; `sameAs` and article images added; legal drafts noindexed while `status: draft`; sitemap dates stabilised; PNG logo for Organization schema. Search Console: verify a Domain property, submit `/sitemap.xml`, check International Targeting, add Bing Webmaster Tools. |
 
+## Round 2: autoplay demos and page enrichment
+
+- Added self-playing behaviour to the hero dashboard (tab rotation with progress indicator), the before/after comparison (staggered chip animation, toggle state follows), and the client journey (rebuilt as a horizontal timeline with a filling track, progress ring and play/pause). All stop out of view, on hover/interaction, when the tab is hidden, and under `prefers-reduced-motion`.
+- Added sections to every page: pricing comparison table, feature "before/after" comparison and sample document previews (proposal, agreement, invoice), solution "day in the life" timelines with sample dashboard snapshots, about-page markets and roadmap, contact mini-FAQ, get-started next steps, searchable FAQ and help center, filterable resources grid.
+- Verified with timed Playwright captures (dashboard advanced to the next tab after 4.6 s, comparison switched after 3.3 s, journey advanced after 5.3 s), the full test suite (88 passed) and Lighthouse spot checks after the changes.
+
 ## Manual visual review
 
 Full-page and viewport screenshots were taken for 14 routes × 2 locales × 2 viewports (desktop 1366 px, mobile 390 px) and inspected: hero and dashboard, regional section, before/after, feature tabs, journey, solutions, why/security, pricing, FAQ, final CTA, footer, product page, solution page, article, legal page, contact form, help center, 404, mega menu, mobile drawer (EN/AR). Arabic typography (IBM Plex Sans Arabic), RTL mirroring of icons/arrows/breadcrumbs, and number direction in sample data were checked.

@@ -72,12 +72,14 @@ src/
   app/sitemap.ts, robots.ts  # SEO plumbing
   components/
     layout/                  # Header (mega menu + mobile drawer), Footer, LocaleSwitcher
-    demos/                   # HeroDashboard, BeforeAfter, FeatureTabs, JourneyExplorer, FaqAccordion, LeadForm
-    sections/                # PageHero, Cards (feature/solution/item grids), FinalCta
+    demos/                   # HeroDashboard, BeforeAfter, FeatureTabs, JourneyExplorer (all autoplay), FaqAccordion,
+                             # SearchableFaq, HelpSearch, ResourceGrid, LeadForm
+    sections/                # PageHero, Cards, FinalCta, ComparisonTable, BeforeAfterList, DocumentPreview, Timeline, SnapshotStats
     ui/                      # Section, Container, CtaLink, Icon, Logo, Breadcrumbs, Markdown, JsonLd, Reveal
   content/                   # typed content: types.ts, en/*, ar/*, index.ts (getContent, slugs)
   i18n/                      # routing.ts, navigation.ts, request.ts
-  lib/                       # site.ts (env/URLs), seo.ts (metadata + JSON-LD), markdown.ts, page.ts, utils.ts
+  lib/                       # site.ts (env/URLs), seo.ts (metadata + JSON-LD), markdown.ts, slug.ts, page.ts, utils.ts,
+                             # fonts.ts, useAutoplay.ts (in-view, visible, reduced-motion aware autoplay)
   middleware.ts              # locale detection and prefixing
   styles/globals.css         # tokens, base styles, reveal/reduced-motion rules
 tests/                       # Playwright: smoke, navigation, lead-form
@@ -90,6 +92,8 @@ docs/                        # AUDIT, DECISIONS, QA-REPORT, CLAIMS-REGISTER
 - **Articles:** add `content/resources/en/<slug>.md` and `content/resources/ar/<slug>.md` with the same slug (or set `counterpart`) to get `hreflang` pairing and the "read in the other language" link automatically. Headings start at `##`.
 - **Legal pages:** edit `content/legal/{en,ar}/*.md`. Placeholders are highlighted on the page while `status: "draft"`.
 - **Sample data** in the interactive demos is in `src/content/{en,ar}/demos.ts` and is clearly fictional (labelled on the page).
+- **Autoplay:** the hero dashboard, before/after comparison and client journey animate on their own while in view. They pause on hover, click, keyboard use or `prefers-reduced-motion`, and the journey has a play/pause control. Timing constants live at the top of each component.
+- **Per-page sections to refine:** feature pages (`comparison` rows, document preview), solution pages (`dayInLife`, `snapshot`), pricing (`comparison` table), about (`markets`, `roadmap`), contact (`faqs`), get started (`nextSteps`), FAQ and help search strings, resources filter labels. All live in `src/content/{en,ar}` and are typed, so both languages must stay in sync.
 
 ## Internationalization
 

@@ -8,6 +8,7 @@ import { Section } from "@/components/ui/Section";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Icon } from "@/components/ui/Icon";
 import { LeadForm } from "@/components/demos/LeadForm";
+import { FaqAccordion } from "@/components/demos/FaqAccordion";
 
 export const generateStaticParams = localeStaticParams;
 
@@ -54,6 +55,10 @@ export default async function ContactPage({ params }: { params: LocaleParams }) 
               </p>
             ) : null}
             <p className="reveal text-sm text-ink-400">{k.responseNote}</p>
+            <div className="reveal pt-4">
+              <h2 className="mb-3 text-lg font-bold text-forest-900">{k.faqHeading}</h2>
+              <FaqAccordion items={k.faqs} />
+            </div>
           </div>
           <div className="reveal rounded-3xl bg-white p-6 ring-1 ring-forest-900/8 sm:p-8">
             <LeadForm locale={locale} content={c.form} source="contact" heading={k.formHeading} />

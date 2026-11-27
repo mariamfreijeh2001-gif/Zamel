@@ -3,6 +3,9 @@ import path from "node:path";
 import matter from "gray-matter";
 import type { AppLocale } from "@/i18n/routing";
 import { routing } from "@/i18n/routing";
+import { slugify } from "./slug";
+
+export { slugify };
 
 const contentRoot = path.join(process.cwd(), "content");
 
@@ -113,11 +116,3 @@ export function extractHeadings(markdown: string): { id: string; text: string }[
   return headings;
 }
 
-export function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s-]/gu, "")
-    .trim()
-    .replace(/\s+/g, "-")
-    .slice(0, 80);
-}

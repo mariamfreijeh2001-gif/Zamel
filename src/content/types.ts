@@ -76,6 +76,8 @@ export interface Feature {
   capabilities: Item[];
   workflow: { heading: string; description: string; steps: string[] };
   connects: { heading: string; description: string; related: FeatureSlug[] };
+  /** Without / with comparison rows for this module. */
+  comparison: { heading: string; description: string; rows: { before: string; after: string }[] };
   faqs: Faq[];
 }
 
@@ -91,6 +93,10 @@ export interface Solution {
   howItHelps: { heading: string; items: Item[] };
   workflow: { heading: string; steps: { title: string; description: string }[] };
   modules: FeatureSlug[];
+  /** A typical day, shown as a timeline. */
+  dayInLife: { heading: string; description: string; items: { time: string; title: string; description: string }[] };
+  /** Illustrative dashboard numbers for this business type. */
+  snapshot: { heading: string; stats: { label: string; value: string; hint?: string }[]; note: string };
   cta: { heading: string; description: string };
 }
 
@@ -239,6 +245,7 @@ export interface PricingContent {
   tiers: PricingTier[];
   includedHeading: string;
   included: string[];
+  comparison: { heading: string; description: string; featureColumn: string; rows: { label: string; values: (boolean | string)[] }[]; note: string };
   faqHeading: string;
   faqs: Faq[];
   cta: { heading: string; description: string; primary: string; secondary: string };
@@ -254,6 +261,8 @@ export interface AboutContent {
   valuesTitle: string;
   values: Item[];
   nameMeaning: { title: string; text: string };
+  markets: { heading: string; description: string; items: string[] };
+  roadmap: { heading: string; description: string; items: Item[] };
   cta: { heading: string; description: string; primary: string; secondary: string };
 }
 
@@ -290,6 +299,8 @@ export interface ContactContent {
   formHeading: string;
   emailLabel: string;
   responseNote: string;
+  faqHeading: string;
+  faqs: Faq[];
 }
 
 export interface GetStartedContent {
@@ -299,6 +310,7 @@ export interface GetStartedContent {
   description: string;
   bullets: string[];
   formHeading: string;
+  nextSteps: { heading: string; items: { title: string; description: string }[] };
   hasAppHeading: string;
   hasAppDescription: string;
   hasAppCta: string;
@@ -310,6 +322,9 @@ export interface FaqPageContent {
   heading: string;
   description: string;
   groups: { title: string; items: Faq[] }[];
+  searchLabel: string;
+  searchPlaceholder: string;
+  noResults: string;
   cta: { heading: string; description: string; primary: string };
 }
 
@@ -319,6 +334,9 @@ export interface HelpContent {
   heading: string;
   description: string;
   categories: { title: string; description: string; icon: IconName; articles: { title: string; body: string }[] }[];
+  searchLabel: string;
+  searchPlaceholder: string;
+  noResults: string;
   contactCta: { heading: string; description: string; primary: string };
 }
 
@@ -341,6 +359,7 @@ export interface ResourcesContent {
   minutesRead: string;
   categories: Record<string, string>;
   allCategories: string;
+  filterLabel: string;
   backToResources: string;
   relatedHeading: string;
   publishedOn: string;

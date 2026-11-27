@@ -8,6 +8,7 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Logo } from "@/components/ui/Logo";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { ItemGrid } from "@/components/sections/Cards";
 
 export const generateStaticParams = localeStaticParams;
 
@@ -73,6 +74,30 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section tone="white" size="lg" labelledBy="markets-heading">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 id="markets-heading" className="reveal text-display-md font-bold">
+              {a.markets.heading}
+            </h2>
+            <p className="reveal mt-4 text-ink-500">{a.markets.description}</p>
+            <ul className="reveal mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2" role="list">
+              {a.markets.items.map((m) => (
+                <li key={m} className="flex items-center gap-2.5 rounded-2xl bg-cream px-4 py-3 text-sm font-semibold text-forest-900 ring-1 ring-forest-900/8">
+                  <span className="h-2 w-2 rounded-full bg-mint-500" aria-hidden="true" />
+                  {m}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="reveal text-display-md font-bold">{a.roadmap.heading}</h2>
+            <p className="reveal mt-4 text-ink-500">{a.roadmap.description}</p>
+            <ItemGrid items={a.roadmap.items} columns={2} className="mt-8" />
+          </div>
+        </div>
       </Section>
 
       <FinalCta heading={a.cta.heading} description={a.cta.description} primary={a.cta.primary} secondary={a.cta.secondary} secondaryHref="/contact" />

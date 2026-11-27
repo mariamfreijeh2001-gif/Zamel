@@ -77,6 +77,29 @@ export const pricing: PricingContent = {
     "Your data, exportable on request",
     "Onboarding guidance from the Zameel team",
   ],
+  comparison: {
+    heading: "Compare plans",
+    description: "What each plan is designed to include. Limits and seat counts will be confirmed with pricing.",
+    featureColumn: "Included",
+    rows: [
+      { label: "Client and lead records", values: [true, true, true] },
+      { label: "Pipeline stages", values: [true, true, true] },
+      { label: "Proposals and quotations", values: [true, true, true] },
+      { label: "Invoices with payment status", values: [true, true, true] },
+      { label: "Calendar and appointments", values: [true, true, true] },
+      { label: "Arabic and English workspace", values: [true, true, true] },
+      { label: "Projects, tasks and milestones", values: [false, true, true] },
+      { label: "Agreements and document records", values: [false, true, true] },
+      { label: "Workflow automation and reminders", values: [false, true, true] },
+      { label: "Client portal", values: [false, true, true] },
+      { label: "Business insights", values: [false, true, true] },
+      { label: "Team members and permissions", values: [false, false, true] },
+      { label: "Shared pipeline and account visibility", values: [false, false, true] },
+      { label: "Branded client portal", values: [false, false, true] },
+      { label: "Onboarding support", values: ["Guided", "Guided", "Priority"] },
+    ],
+    note: "Plan contents are as designed and subject to change before launch.",
+  },
   faqHeading: "Pricing questions",
   faqs: [
     {
@@ -136,6 +159,21 @@ export const about: AboutContent = {
     { title: "Regional relevance", description: "Designed for how business is done in the Middle East." },
     { title: "Customer-centered design", description: "Built with the people who use it, not just for them." },
   ],
+  markets: {
+    heading: "Built for the region, market by market",
+    description: "Zameel is designed for businesses across the Middle East. Country-specific services are introduced as they are confirmed.",
+    items: ["Qatar", "United Arab Emirates", "Saudi Arabia", "Kuwait", "Bahrain", "Oman", "Lebanon", "Egypt"],
+  },
+  roadmap: {
+    heading: "What we are building toward",
+    description: "The direction of the platform. Items are plans, not promises, and will be announced as they ship.",
+    items: [
+      { icon: "languages", title: "Bilingual everything", description: "Interface, documents and client portal in Arabic and English from day one." },
+      { icon: "receipt", title: "Regional payments", description: "Payment options for each market, added only once providers are confirmed." },
+      { icon: "workflow", title: "Deeper automation", description: "More connected steps between inquiry, proposal, project and invoice." },
+      { icon: "users", title: "Teams and roles", description: "Shared accounts, permissions and visibility for growing agencies." },
+    ],
+  },
   nameMeaning: {
     title: "Why “Zameel”?",
     text: "Zameel (زميل) means colleague or companion in Arabic. It reflects what we want the platform to be: a reliable companion that works alongside you, rather than another complicated tool to manage.",
@@ -167,6 +205,12 @@ export const contact: ContactContent = {
   formHeading: "Send us a message",
   emailLabel: "Prefer email?",
   responseNote: "We aim to respond within two business days.",
+  faqHeading: "Before you write",
+  faqs: [
+    { question: "Can I see the platform before requesting access?", answer: "Yes. The product pages and the interactive demos on the homepage show how Zameel is designed to work. We can also walk you through it on a call." },
+    { question: "Do you reply in Arabic?", answer: "Yes. Write to us in Arabic or English and we will reply in the same language." },
+    { question: "Is there a cost to join early access?", answer: "Early-access terms are being finalized and will be shared in writing before you commit to anything." },
+  ],
 };
 
 export const getStarted: GetStartedContent = {
@@ -185,6 +229,14 @@ export const getStarted: GetStartedContent = {
     "A direct line to the team as the platform evolves",
   ],
   formHeading: "Request early access",
+  nextSteps: {
+    heading: "What happens next",
+    items: [
+      { title: "We review your request", description: "We look at your business type and market so the setup conversation is relevant." },
+      { title: "A short call or message exchange", description: "We walk through how Zameel fits your workflow, in Arabic or English." },
+      { title: "Guided setup", description: "Your services, clients and documents are set up with help from the team." },
+    ],
+  },
   hasAppHeading: "Ready to create your workspace?",
   hasAppDescription: "Create your Zameel account and start organizing your business today.",
   hasAppCta: "Create your account",
@@ -337,6 +389,9 @@ export const faq: FaqPageContent = {
       ],
     },
   ],
+  searchLabel: "Search questions",
+  searchPlaceholder: "Search questions, e.g. invoices, Arabic, team",
+  noResults: "No questions match your search. Try another word or contact us.",
   cta: {
     heading: "Still have a question?",
     description: "Send us a message and we'll answer in Arabic or English.",
@@ -450,6 +505,9 @@ export const help: HelpContent = {
       ],
     },
   ],
+  searchLabel: "Search help articles",
+  searchPlaceholder: "Search help, e.g. proposal, calendar, export",
+  noResults: "No articles match your search yet. Contact us and we will help directly.",
   contactCta: {
     heading: "Can't find what you're looking for?",
     description: "Our team is happy to help in Arabic or English.",
@@ -535,6 +593,7 @@ export const resources: ResourcesContent = {
     operations: "Operations",
   },
   allCategories: "All topics",
+  filterLabel: "Filter by topic",
   backToResources: "All resources",
   relatedHeading: "Keep reading",
   publishedOn: "Published",

@@ -47,6 +47,17 @@ export const solutions: Solution[] = [
       ],
     },
     modules: ["client-management", "proposals", "invoicing", "scheduling"],
+    dayInLife: {
+      heading: "A day as an independent professional",
+      description: "How Zameel fits into an ordinary working day.",
+      items: [
+        { time: "09:00", title: "Check the dashboard", description: "Two inquiries came in overnight; both are logged with the service requested." },
+        { time: "10:30", title: "Send a proposal", description: "Build a quotation from your packages and share it in the client's language." },
+        { time: "14:00", title: "Deliver the work", description: "Mark the milestone complete; the client sees the update in their portal." },
+        { time: "17:00", title: "Invoice and close the day", description: "Create the milestone invoice and see tomorrow's appointments." },
+      ],
+    },
+    snapshot: { heading: "Your month at a glance", stats: [{ label: "Active clients", value: "6" }, { label: "Open proposals", value: "QAR 23,500" }, { label: "Outstanding", value: "QAR 8,400" }], note: "Illustrative sample data" },
     cta: {
       heading: "Run your independent business like a business.",
       description: "Request early access and see how Zameel fits the way you already work.",
@@ -98,6 +109,17 @@ export const solutions: Solution[] = [
       ],
     },
     modules: ["client-management", "project-management", "client-portal", "insights"],
+    dayInLife: {
+      heading: "A day in an agency on Zameel",
+      description: "Account, delivery and finance working from the same records.",
+      items: [
+        { time: "09:00", title: "Pipeline review", description: "New business and open proposals across all accounts, in one view." },
+        { time: "11:00", title: "Kickoff", description: "An accepted proposal becomes a project; tasks are assigned to the team." },
+        { time: "15:00", title: "Client check-in", description: "The account manager answers from the record, not from memory." },
+        { time: "17:30", title: "Billing", description: "Finance sees which milestones and retainers are ready to invoice." },
+      ],
+    },
+    snapshot: { heading: "Agency overview", stats: [{ label: "Active accounts", value: "14" }, { label: "Projects in delivery", value: "22" }, { label: "Outstanding", value: "AED 96,300" }], note: "Illustrative sample data" },
     cta: {
       heading: "Give your agency one connected workspace.",
       description: "Request early access and tell us about your team. We'll show you how Zameel fits.",
@@ -149,6 +171,17 @@ export const solutions: Solution[] = [
       ],
     },
     modules: ["proposals", "scheduling", "contracts", "invoicing"],
+    dayInLife: {
+      heading: "A day in a consulting practice",
+      description: "Engagements, sessions and invoices in step.",
+      items: [
+        { time: "08:30", title: "Prepare for the session", description: "The engagement record shows scope, previous notes and open deliverables." },
+        { time: "10:00", title: "Workshop", description: "The session was booked against the engagement, with a reminder sent the day before." },
+        { time: "13:00", title: "Follow-up proposal", description: "A phase-two proposal starts from the original engagement." },
+        { time: "16:00", title: "Milestone invoice", description: "Phase one is complete; the invoice uses the agreed fee." },
+      ],
+    },
+    snapshot: { heading: "Practice overview", stats: [{ label: "Active engagements", value: "5" }, { label: "Sessions this week", value: "7" }, { label: "Outstanding", value: "SAR 42,000" }], note: "Illustrative sample data" },
     cta: {
       heading: "Bring structure to every engagement.",
       description: "Request early access and see how Zameel supports consulting work.",
@@ -200,6 +233,17 @@ export const solutions: Solution[] = [
       ],
     },
     modules: ["scheduling", "proposals", "contracts", "client-portal"],
+    dayInLife: {
+      heading: "A day in a creative studio",
+      description: "From booking request to delivery.",
+      items: [
+        { time: "09:00", title: "Booking requests", description: "Three date requests logged as leads with service and budget." },
+        { time: "11:00", title: "Quote the package", description: "A bilingual proposal with your packages and terms is shared." },
+        { time: "13:00", title: "Confirm and book", description: "Agreement recorded, deposit invoiced, date on the calendar." },
+        { time: "18:00", title: "Deliver", description: "Final files shared through the portal with the closing invoice." },
+      ],
+    },
+    snapshot: { heading: "Studio overview", stats: [{ label: "Bookings this month", value: "9" }, { label: "Deposits received", value: "QAR 12,600" }, { label: "Deliveries due", value: "4" }], note: "Illustrative sample data" },
     cta: {
       heading: "Keep the business side of creativity simple.",
       description: "Request early access and tell us what you create.",
@@ -251,6 +295,17 @@ export const solutions: Solution[] = [
       ],
     },
     modules: ["client-management", "proposals", "automation", "insights"],
+    dayInLife: {
+      heading: "A day in a small service business",
+      description: "One system the whole team can use.",
+      items: [
+        { time: "08:30", title: "Morning review", description: "Active jobs, due dates and inquiries waiting for a reply." },
+        { time: "10:00", title: "Quotation", description: "A quotation is prepared from the price list and shared with the customer." },
+        { time: "14:00", title: "Scheduling", description: "The job is booked and the team can see it on the calendar." },
+        { time: "17:00", title: "Invoicing", description: "Completed jobs are invoiced and the month's numbers update." },
+      ],
+    },
+    snapshot: { heading: "Business overview", stats: [{ label: "Jobs this month", value: "31" }, { label: "Quotes awaiting reply", value: "8" }, { label: "Outstanding", value: "KWD 3,900" }], note: "Illustrative sample data" },
     cta: {
       heading: "Give your business one place to run from.",
       description: "Request early access and we'll help you map your current process onto Zameel.",

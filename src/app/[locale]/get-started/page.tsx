@@ -9,6 +9,7 @@ import { Section } from "@/components/ui/Section";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { LeadForm } from "@/components/demos/LeadForm";
+import { Timeline } from "@/components/sections/Timeline";
 
 export const generateStaticParams = localeStaticParams;
 
@@ -41,6 +42,10 @@ export default async function GetStartedPage({ params }: { params: LocaleParams 
                 </li>
               ))}
             </ul>
+            <div className="mt-10">
+              <h2 className="reveal text-xl font-bold text-forest-900">{g.nextSteps.heading}</h2>
+              <Timeline items={g.nextSteps.items} className="mt-6" />
+            </div>
             {signupUrl ? (
               <div className="reveal mt-6 rounded-3xl bg-forest-900 p-6 text-cream-50">
                 <h2 className="text-lg font-bold">{g.hasAppHeading}</h2>

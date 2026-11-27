@@ -62,6 +62,16 @@ export const features: Feature[] = [
         "Client records are the center of your Zameel workspace. Proposals, projects, appointments and invoices all attach to the client, so context is never lost.",
       related: ["proposals", "project-management", "invoicing", "client-portal"],
     },
+    comparison: {
+      heading: "Client records, before and after Zameel",
+      description: "The same relationship, managed two ways.",
+      rows: [
+        { before: "Contact details spread across phone, email and chat apps.", after: "One record per client with contacts, notes and preferences." },
+        { before: "No clear picture of which leads are waiting on you.", after: "A pipeline that shows every opportunity and its next step." },
+        { before: "History reconstructed from old messages.", after: "Proposals, projects and invoices listed under the client." },
+        { before: "Handover means forwarding a pile of emails.", after: "A teammate opens the record and is up to speed." },
+      ],
+    },
     faqs: [
       {
         question: "Can I keep client details in both Arabic and English?",
@@ -137,6 +147,16 @@ export const features: Feature[] = [
         "Projects in Zameel start from proposals and end in invoices, so the scope you sold, the work you deliver and the amount you bill always line up.",
       related: ["proposals", "scheduling", "client-portal", "invoicing"],
     },
+    comparison: {
+      heading: "Project work, before and after Zameel",
+      description: "From scattered to-do lists to one plan.",
+      rows: [
+        { before: "Tasks in a notes app, deadlines in your head.", after: "Tasks with owners, due dates and milestones in one place." },
+        { before: "Clients ask for updates by message.", after: "Progress visible to the client in their portal." },
+        { before: "Scope agreed in the proposal gets lost.", after: "The project starts from the accepted scope." },
+        { before: "Final invoice delayed because nobody noticed delivery.", after: "Completion leads straight to the final invoice." },
+      ],
+    },
     faqs: [
       {
         question: "Can I run several projects for the same client?",
@@ -205,6 +225,16 @@ export const features: Feature[] = [
       description:
         "An accepted proposal in Zameel carries its scope and pricing forward into the contract, the project plan and the invoices, so nothing is re-entered.",
       related: ["client-management", "contracts", "project-management", "invoicing"],
+    },
+    comparison: {
+      heading: "Proposals, before and after Zameel",
+      description: "Less rebuilding, more winning.",
+      rows: [
+        { before: "Every proposal starts from last month's document.", after: "Proposals built from your service library in minutes." },
+        { before: "Pricing retyped and occasionally wrong.", after: "Prices pulled from services, totals calculated for you." },
+        { before: "No idea whether the client has opened it.", after: "Status from draft to accepted, visible at a glance." },
+        { before: "Accepted scope copied by hand into the project.", after: "Acceptance carries the scope into agreement and project." },
+      ],
     },
     faqs: [
       {
@@ -276,6 +306,16 @@ export const features: Feature[] = [
         "Agreements in Zameel sit between the proposal and the project, keeping scope, dates and payment terms consistent across all three.",
       related: ["proposals", "project-management", "invoicing", "client-portal"],
     },
+    comparison: {
+      heading: "Agreements, before and after Zameel",
+      description: "Paperwork that keeps pace with the work.",
+      rows: [
+        { before: "Signed PDFs buried in email threads.", after: "Each agreement stored with the client and project." },
+        { before: "Terms rewritten for every job.", after: "Reusable standard terms and clauses." },
+        { before: "Unclear which agreements are still open.", after: "Draft, awaiting client, active and completed states." },
+        { before: "Payment terms differ between proposal and contract.", after: "Scope, dates and terms stay consistent across documents." },
+      ],
+    },
     faqs: [
       {
         question: "Does Zameel provide electronic signatures?",
@@ -344,6 +384,16 @@ export const features: Feature[] = [
       description:
         "Because invoices come from proposals and projects, the amount billed always matches the work agreed, and your business insights reflect reality.",
       related: ["proposals", "project-management", "insights", "automation"],
+    },
+    comparison: {
+      heading: "Invoicing, before and after Zameel",
+      description: "Clear money, less chasing.",
+      rows: [
+        { before: "Invoices created in a spreadsheet template.", after: "Invoices generated from agreed amounts and milestones." },
+        { before: "Outstanding balances tallied by hand.", after: "Outstanding and paid totals always up to date." },
+        { before: "Overdue follow-ups depend on remembering.", after: "Reminders prepared when an invoice passes its due date." },
+        { before: "Clients ask which invoices are still open.", after: "Invoice status visible in the client portal." },
+      ],
     },
     faqs: [
       {
@@ -419,6 +469,16 @@ export const features: Feature[] = [
         "Every appointment in Zameel belongs to a client or project, so your calendar is never a separate silo from the work it represents.",
       related: ["client-management", "project-management", "automation", "client-portal"],
     },
+    comparison: {
+      heading: "Scheduling, before and after Zameel",
+      description: "A calendar that knows your clients.",
+      rows: [
+        { before: "Meetings in one calendar, deadlines in another.", after: "Appointments and project dates on one calendar." },
+        { before: "Appointments with no link to the project.", after: "Every appointment belongs to a client or project." },
+        { before: "Preparation starts when the meeting starts.", after: "Reminders ahead of time, with the context attached." },
+        { before: "Weekend and holiday differences cause mix-ups.", after: "Views designed around the regional working week." },
+      ],
+    },
     faqs: [
       {
         question: "Can clients book appointments themselves?",
@@ -489,6 +549,16 @@ export const features: Feature[] = [
         "Automation in Zameel works across clients, proposals, projects, scheduling and invoicing, which is only possible because they live in one workspace.",
       related: ["proposals", "invoicing", "scheduling", "project-management"],
     },
+    comparison: {
+      heading: "Admin work, before and after Zameel",
+      description: "Routine steps that run themselves.",
+      rows: [
+        { before: "Follow-ups happen when you remember.", after: "Reminders for unanswered proposals and overdue invoices." },
+        { before: "New projects set up from scratch every time.", after: "Acceptance creates the project and its kickoff task." },
+        { before: "Messages and documents retyped per client.", after: "Templates filled with client and project details." },
+        { before: "Busy weeks mean steps get skipped.", after: "The same professional steps for every client, every time." },
+      ],
+    },
     faqs: [
       {
         question: "Does Zameel send messages to my clients automatically?",
@@ -558,6 +628,16 @@ export const features: Feature[] = [
         "The portal shows clients a curated view of the same proposals, projects and invoices you manage in Zameel, with no duplicate data to maintain.",
       related: ["proposals", "contracts", "project-management", "invoicing"],
     },
+    comparison: {
+      heading: "The client experience, before and after Zameel",
+      description: "What your clients see.",
+      rows: [
+        { before: "Attachments scattered across emails and chats.", after: "Proposals, agreements, files and invoices in one place." },
+        { before: "Clients ask for status updates.", after: "Progress and next steps visible at any time." },
+        { before: "Documents in the wrong language for the client.", after: "Each client sees the portal in their preferred language." },
+        { before: "Generic links that feel like someone else's tool.", after: "Your name, logo and colours on the client's space." },
+      ],
+    },
     faqs: [
       {
         question: "Do my clients need to create an account?",
@@ -626,6 +706,16 @@ export const features: Feature[] = [
       description:
         "Insights only work because clients, proposals, projects and invoices are connected in one workspace. No spreadsheets to maintain, no reconciliation.",
       related: ["invoicing", "proposals", "project-management", "client-management"],
+    },
+    comparison: {
+      heading: "Reporting, before and after Zameel",
+      description: "Numbers without the spreadsheet.",
+      rows: [
+        { before: "Monthly revenue compiled by hand.", after: "Invoiced, paid and outstanding totals by period." },
+        { before: "Pipeline value is a guess.", after: "Open proposals and their value in one view." },
+        { before: "Problem projects discovered too late.", after: "Approaching deadlines and stalled work surfaced early." },
+        { before: "Reports built for the accountant from scratch.", after: "Activity data ready to review or export." },
+      ],
     },
     faqs: [
       {
