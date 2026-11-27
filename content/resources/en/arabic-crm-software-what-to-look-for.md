@@ -1,6 +1,6 @@
 ---
 title: "Arabic CRM Software: What Businesses Should Look For"
-description: "A buyer's guide to Arabic CRM software for businesses in the Gulf, Egypt and the Levant: language support, documents, currencies, calendars and daily usability."
+description: "A buyer's guide to Arabic CRM software for businesses in the Gulf, Egypt and the Levant: language support, documents, currencies and daily usability."
 date: "2026-11-27"
 category: "client-management"
 readingTime: 4

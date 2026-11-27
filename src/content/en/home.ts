@@ -2,9 +2,9 @@ import type { HomeContent } from "../types";
 
 export const home: HomeContent = {
   meta: {
-    title: "Zameel | Business & Client Management Software for the Middle East",
+    title: "Zameel | CRM & Business Management Software for the Middle East",
     description:
-      "Manage clients, projects, proposals and invoices with Zameel, a connected business management platform designed for freelancers and businesses across the Middle East.",
+      "Manage clients, projects, proposals and invoices in one connected CRM and business management platform built for freelancers and businesses in the Middle East.",
   },
   hero: {
     eyebrow: "Built for the way you do business",

@@ -10,9 +10,9 @@ export const features: Feature[] = [
       "Organize client information, inquiries, communications and project history in one central workspace. Stay informed about every relationship without searching through disconnected tools.",
     ctaLabel: "Explore Client Management",
     meta: {
-      title: "Client Management Software for Service Businesses | Zameel",
+      title: "Client Management & CRM Software for Service Businesses | Zameel",
       description:
-        "Keep every client record, inquiry and conversation in one organized workspace. Zameel's client management is built for freelancers and agencies in the Middle East.",
+        "Keep every client record, inquiry and conversation in one organized workspace. Client management software built for freelancers and agencies in the Middle East.",
     },
     hero: {
       eyebrow: "Client Management",
@@ -158,7 +158,7 @@ export const features: Feature[] = [
       "Create professional proposals and quotations that clearly communicate your services, deliverables and pricing. Make it easier for clients to understand your offer and take the next step.",
     ctaLabel: "Explore Proposals",
     meta: {
-      title: "Proposal & Quotation Software for Freelancers & Agencies | Zameel",
+      title: "Proposal & Quotation Software for Freelancers | Zameel",
       description:
         "Create clear, professional proposals and quotations in Arabic or English with Zameel. Present services, deliverables and pricing in regional currencies.",
     },
@@ -228,7 +228,7 @@ export const features: Feature[] = [
       "Keep agreements, project expectations and important documents organized throughout the client journey.",
     ctaLabel: "Explore Contracts",
     meta: {
-      title: "Contract & Agreement Management for Service Businesses | Zameel",
+      title: "Contract & Agreement Management Software | Zameel",
       description:
         "Keep client agreements, scopes and important documents organized and linked to each project in Zameel, so expectations are clear from day one.",
     },
@@ -297,7 +297,7 @@ export const features: Feature[] = [
       "Create professional invoices, monitor payment statuses and keep track of outstanding balances from your business workspace.",
     ctaLabel: "Explore Invoicing",
     meta: {
-      title: "Invoicing Software for Freelancers & Small Businesses | Zameel",
+      title: "Invoicing Software for Freelancers & Small Business | Zameel",
       description:
         "Create professional invoices in regional currencies, track payment status and see outstanding balances in one place. Invoicing built for the Middle East.",
     },
@@ -371,7 +371,7 @@ export const features: Feature[] = [
       "Organize appointments, meetings and important project dates without losing track of your schedule.",
     ctaLabel: "Explore Scheduling",
     meta: {
-      title: "Appointment & Scheduling Software for Service Businesses | Zameel",
+      title: "Appointment Scheduling Software for Service Businesses | Zameel",
       description:
         "Keep client meetings, appointments and project deadlines on one calendar in Zameel, connected to the clients and projects they belong to.",
     },

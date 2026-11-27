@@ -63,7 +63,7 @@ export function organizationJsonLd(locale: AppLocale): JsonLd {
     name: siteName,
     alternateName: siteNameAr,
     url: `${siteUrl}/${locale}`,
-    logo: absoluteUrl("/icon.svg"),
+    logo: absoluteUrl("/apple-icon.png"),
     description:
       locale === "ar"
         ? "منصة لإدارة الأعمال والعملاء مصممة للمستقلين والوكالات وشركات الخدمات في الشرق الأوسط."
@@ -148,6 +148,6 @@ export function articleJsonLd(input: {
     mainEntityOfPage: input.url,
     image: [absoluteUrl(`/og/${input.locale}.png`)],
     author: { "@type": "Organization", name: siteName, url: `${siteUrl}/${input.locale}` },
-    publisher: { "@type": "Organization", name: siteName, logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg") } },
+    publisher: { "@type": "Organization", name: siteName, logo: { "@type": "ImageObject", url: absoluteUrl("/apple-icon.png") } },
   };
 }

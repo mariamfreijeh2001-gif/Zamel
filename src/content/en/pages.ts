@@ -110,7 +110,7 @@ export const about: AboutContent = {
   meta: {
     title: "About Zameel | A Business Companion for the Middle East",
     description:
-      "Zameel was created to help freelancers, agencies and growing businesses across the Middle East spend less time on admin and more on meaningful work. Learn about our mission and values.",
+      "Zameel helps freelancers, agencies and growing businesses in the Middle East spend less time on admin and more on meaningful work. Our mission and values.",
   },
   eyebrow: "About Zameel",
   heading: "Every great business deserves a great companion.",

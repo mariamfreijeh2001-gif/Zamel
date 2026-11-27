@@ -9,9 +9,9 @@ export const solutions: Solution[] = [
     summary:
       "Keep clients, projects and invoices organized while building a more professional independent business.",
     meta: {
-      title: "Zameel for Freelancers | Client & Invoice Management",
+      title: "Freelancer Management Software | Zameel for Freelancers",
       description:
-        "Run your freelance business professionally. Zameel helps independent professionals in the Middle East manage clients, proposals, projects and invoices in one workspace.",
+        "Run your freelance business professionally. Zameel helps freelancers in the Middle East manage clients, proposals, projects and invoices in one workspace.",
     },
     hero: {
       eyebrow: "Zameel for Freelancers",
@@ -60,7 +60,7 @@ export const solutions: Solution[] = [
     summary:
       "Bring client relationships, project delivery and team workflows into one connected business experience.",
     meta: {
-      title: "Zameel for Agencies | Client, Project & Team Workflow Software",
+      title: "Zameel for Agencies | Project & Client Management Software",
       description:
         "Zameel helps marketing, design and digital agencies in the Middle East manage client accounts, proposals, projects, team work and invoicing in one workspace.",
     },
@@ -162,9 +162,9 @@ export const solutions: Solution[] = [
     summary:
       "Simplify bookings, project communication, agreements and business administration.",
     meta: {
-      title: "Zameel for Creative Professionals | Bookings, Projects & Invoices",
+      title: "Zameel for Creative Professionals | Bookings & Invoices",
       description:
-        "Zameel helps photographers, videographers, designers and event professionals manage bookings, proposals, agreements, project communication and invoices in one place.",
+        "Zameel helps photographers, videographers, designers and event professionals manage bookings, proposals, agreements, projects and invoices in one place.",
     },
     hero: {
       eyebrow: "Zameel for Creative Professionals",
@@ -213,7 +213,7 @@ export const solutions: Solution[] = [
     summary:
       "Build organized, professional workflows that support your business as it grows.",
     meta: {
-      title: "Zameel for Small Businesses | Business Management Software",
+      title: "CRM & Business Management Software for Small Businesses | Zameel",
       description:
         "Zameel gives small and medium service businesses in the Middle East one workspace for clients, quotations, projects, scheduling, invoicing and reporting.",
     },

@@ -4,12 +4,15 @@ import { featureSlugs, solutionSlugs } from "@/content";
 import { getAllArticles, getArticle, getLegalSlugs } from "@/lib/markdown";
 import { absoluteUrl } from "@/lib/site";
 
+/** Date of the last content change to the static pages. Update when page copy changes. */
+const contentUpdated = "2026-11-27";
+
 const staticPaths = ["", "/product", "/solutions", "/how-it-works", "/pricing", "/about", "/contact", "/get-started", "/faq", "/help", "/resources", "/legal"];
 
 function entry(path: string, options: { priority?: number; changeFrequency?: MetadataRoute.Sitemap[number]["changeFrequency"]; lastModified?: string } = {}): MetadataRoute.Sitemap {
   return routing.locales.map((locale) => ({
     url: absoluteUrl(`/${locale}${path}`),
-    lastModified: options.lastModified ? new Date(options.lastModified) : new Date(),
+    lastModified: new Date(options.lastModified ?? contentUpdated),
     changeFrequency: options.changeFrequency ?? "monthly",
     priority: options.priority ?? 0.7,
     alternates: {

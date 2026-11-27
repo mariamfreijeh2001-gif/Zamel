@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: SlugParams }): Prom
   if (!r) return {};
   const doc = getLegalDoc(r.locale, slug);
   if (!doc) return {};
-  return buildMetadata({ locale: r.locale, path: `/legal/${slug}`, title: `${doc.title} | ${r.locale === "ar" ? siteNameAr : siteName}`, description: doc.description });
+  return buildMetadata({ locale: r.locale, path: `/legal/${slug}`, title: `${doc.title} | ${r.locale === "ar" ? siteNameAr : siteName}`, description: doc.description, noIndex: doc.status === "draft" });
 }
 
 export default async function LegalDocPage({ params }: { params: SlugParams }) {

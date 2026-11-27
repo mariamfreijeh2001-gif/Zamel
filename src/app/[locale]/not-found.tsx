@@ -4,6 +4,7 @@ import { routing } from "@/i18n/routing";
 import { getContent } from "@/content";
 import { Container } from "@/components/ui/Container";
 import { CtaLink } from "@/components/ui/CtaLink";
+import { HtmlAttributesFix } from "@/components/ui/HtmlAttributesFix";
 
 export default async function LocaleNotFound() {
   const requested = await getLocale();
@@ -11,6 +12,7 @@ export default async function LocaleNotFound() {
   const c = getContent(locale);
   return (
     <Container className="py-24 text-center sm:py-32">
+      <HtmlAttributesFix locale={locale} />
       <p className="eyebrow">404</p>
       <h1 className="mt-4 text-display-lg font-bold">{c.common.notFound.title}</h1>
       <p className="mx-auto mt-5 max-w-xl text-lg text-ink-500">{c.common.notFound.description}</p>

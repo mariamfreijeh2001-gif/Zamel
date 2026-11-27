@@ -13,20 +13,21 @@ Date: 2026-11-27 · Environment: local production build (`next build` + `next st
 
 Test coverage: every main route in both locales (status 200, single `h1`, `lang`/`dir`, canonical, `x-default`), root redirect, localized 404 status, sitemap/robots content, JSON-LD validity, locale switcher on a dynamic route, article counterpart link, keyboard-operated mega menu, mobile drawer navigation, journey keyboard control, before/after toggle, form validation and submission states, API validation and honeypot.
 
-## Lighthouse (mobile emulation unless noted)
+## Lighthouse (final build, mobile emulation unless noted)
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| /en (home) | 98 | 100 | 100 | 100 | 1.1 s | 0 | 160 ms |
+| /en (home) | 98 | 100 | 100 | 100 | 1.2 s | 0 | 140 ms |
 | /en (home, desktop preset) | 100 | 100 | 100 | 100 | 0.3 s | 0 | 10 ms |
-| /ar (home) | 96 | 100 | 100 | 100 | 1.1 s | 0 | 240 ms |
-| /en/product/invoicing | 96 | 100 | 100 | 100 | 0.9 s | 0 | 220 ms |
-| /en/pricing | 97 | 100 | 100 | 100 | 0.9 s | 0 | 190 ms |
-| /ar/how-it-works | 97 | 100 | 100 | 100 | 0.9 s | 0 | 150 ms |
-| /en/contact | 98 | 100 | 100 | 100 | 0.9 s | 0 | 160 ms |
-| /ar/resources/manage-multiple-clients | 90 | 100 | 100 | 100 | 0.9 s | 0 | 400 ms |
+| /ar (home) | 96–98 | 100 | 100 | 100 | 1.2 s | 0 | 180–220 ms |
+| /en/product/invoicing | 99 | 100 | 100 | 100 | 1.1 s | 0 | 130 ms |
+| /en/solutions/agencies | 99 | 100 | 100 | 100 | 1.1 s | 0 | 120 ms |
+| /en/pricing | 99 | 100 | 100 | 100 | 1.1 s | 0 | 110 ms |
+| /ar/how-it-works | 99 | 100 | 100 | 100 | 1.1 s | 0 | 110 ms |
+| /en/contact | 99 | 100 | 100 | 100 | 1.1 s | 0 | 140 ms |
+| /ar/resources/manage-multiple-clients | 96 | 100 | 100 | 100 | 1.1 s | 0 | 210 ms |
 
-Targets from the brief (Performance 90+, Accessibility 95+, SEO 95+, LCP ≤ 2.5 s, CLS ≤ 0.1) are met on every audited page. Interaction to Next Paint is not measured by lab Lighthouse; TBT is the lab proxy and stays well under 300 ms on all but the Arabic article (Arabic font decoding on a throttled CPU).
+Targets from the brief (Performance 90+, Accessibility 95+, SEO 95+, LCP ≤ 2.5 s, CLS ≤ 0.1) are met on every audited page. Interaction to Next Paint is not measured by lab Lighthouse; TBT is the lab proxy and stays under 250 ms everywhere. One Arabic homepage run recorded LCP 4.0 s while a screenshot job competed for CPU; two clean reruns gave 1.2 s.
 
 ## Issues found and fixed during QA
 
@@ -38,6 +39,16 @@ Targets from the brief (Performance 90+, Accessibility 95+, SEO 95+, LCP ≤ 2.5
 - Mobile menu never appeared: the header's backdrop blur made it the containing block for the fixed panel; blur is now disabled while the drawer is open.
 - Accessibility: journey tablist used `ol/li` (invalid ARIA children), demo dashboard used headings out of order, muted text and status badges fell below 4.5:1 contrast, locale switcher's accessible name did not include its visible text. All corrected; accessibility scores went from 82–85 to 99–100.
 - `/8` opacity token missing in Tailwind: added.
+- Thrown 404s render inside Next's error shell without `lang`/`dir`/fonts: a small client fix restores them on the localized 404 page (status 404 and `noindex` were already correct).
+
+## Specialist reviews (separate passes, fixes applied)
+
+| Review | Outcome |
+| --- | --- |
+| Arabic content | ~45 edits for natural MSA, glossary consistency and grammar; legal drafts aligned on "خطة" for plans; no unsupported claims found. Rated ~9/10 after edits. Final native sign-off still recommended (`docs/DECISIONS.md` #24). |
+| English copy and claim accuracy | Hedged every unverifiable capability (payments, signatures, integrations, viewed-tracking, currencies, support commitments), removed implied customers, US spelling normalised; `docs/CLAIMS-REGISTER.md` created with ~70 claims and statuses. |
+| Code quality and accessibility | RTL bug in the before/after animation fixed; mega menus close on focus-out and return focus on Escape; RTL-aware arrow keys plus Home/End in all tab patterns; form error associations; mobile-menu focus trap; lead API rate limit (10 per 10 min per IP) and 16 KB body cap. All 82 internal URLs crawl with 200. |
+| Technical SEO | All 82 URLs verified for unique titles, canonical, hreflang, JSON-LD validity and single h1; meta lengths tightened with target keywords; `sameAs` and article images added; legal drafts noindexed while `status: draft`; sitemap dates stabilised; PNG logo for Organization schema. Search Console: verify a Domain property, submit `/sitemap.xml`, check International Targeting, add Bing Webmaster Tools. |
 
 ## Manual visual review
 

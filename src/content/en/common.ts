@@ -37,14 +37,14 @@ export const common: CommonContent = {
     secondary: "Explore all features",
   },
   solutionsPageMeta: {
-    title: "Solutions by Business Type | Zameel",
+    title: "Solutions for Freelancers, Agencies & Small Businesses | Zameel",
     description:
-      "See how Zameel helps freelancers, agencies, consultants, creative professionals and small businesses in the Middle East manage clients, projects and invoices in one workspace.",
+      "See how Zameel helps freelancers, agencies, consultants, creatives and small businesses in the Middle East manage clients, projects and invoices in one place.",
   },
   productPageMeta: {
     title: "Product Features | Zameel Business & Client Management",
     description:
-      "Explore Zameel's connected modules: client management, projects, proposals, contracts, invoicing, scheduling, automation, client portal and business insights.",
+      "Explore Zameel's connected modules: client management, projects, proposals, contracts, invoicing, scheduling, automation, client portal and insights.",
   },
   modulesHeading: "The modules you'll use most",
   capabilitiesHeading: "What you can do",

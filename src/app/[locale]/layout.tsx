@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Arabic, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -11,21 +10,8 @@ import { RevealObserver } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
+import { fontClassNames } from "@/lib/fonts";
 import "@/styles/globals.css";
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-en",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  variable: "--font-ar",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
 
 export const viewport: Viewport = {
   themeColor: "#F7F7F2",
@@ -53,7 +39,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const t = await getTranslations("ui");
 
   return (
-    <html lang={locale} dir={isRtl(locale) ? "rtl" : "ltr"} className={`${manrope.variable} ${plexArabic.variable}`}>
+    <html lang={locale} dir={isRtl(locale) ? "rtl" : "ltr"} className={fontClassNames}>
       <body className="min-h-screen flex flex-col">
         <a
           href="#main"
