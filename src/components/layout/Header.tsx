@@ -260,6 +260,9 @@ export function Header({ locale, nav, features, solutions }: HeaderProps) {
               {nav.login}
             </a>
           ) : null}
+          <Link href="/contact" className="btn-secondary hidden px-4 py-2 xl:inline-flex">
+            {nav.bookDemo}
+          </Link>
           {signupUrl ? (
             <a href={getStartedHref} className="btn-primary hidden px-4 py-2 sm:inline-flex" rel="noopener">
               {getStartedLabel}

@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --color-bg: #f7f7f2;
-  --color-fg: #202523;
+  --color-bg: #ffffff;
+  --color-fg: #1d1d1f;
   --font-sans: var(--font-en), system-ui, sans-serif;
   color-scheme: light;
 }
@@ -24,8 +24,8 @@ html[lang="ar"] {
     }
   }
   body {
-    @apply bg-cream text-ink font-sans antialiased;
-    font-feature-settings: "ss01", "cv11";
+    @apply bg-white text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
   }
   html[lang="ar"] body {
     font-feature-settings: normal;
@@ -40,13 +40,13 @@ html[lang="ar"] {
     line-height: 1.25;
   }
   ::selection {
-    @apply bg-mint-300 text-forest-900;
+    @apply bg-mint-200 text-ink-900;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-forest-600 ring-offset-2 ring-offset-cream;
+    @apply outline-none ring-2 ring-forest-600 ring-offset-2 ring-offset-white;
   }
   h1, h2, h3, h4 {
-    @apply text-forest-900;
+    @apply text-ink-900;
     text-wrap: balance;
   }
   p {
@@ -65,34 +65,37 @@ html[lang="ar"] {
 
 @layer components {
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-forest-600;
+    @apply inline-flex items-center gap-2 text-sm font-medium text-forest-600;
   }
-  html[lang="ar"] .eyebrow {
-    @apply tracking-normal text-sm;
+  .pill-note {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink-100 bg-white px-3.5 py-1.5 text-sm font-medium text-ink-700;
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-200 ease-out focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-60;
   }
   .btn-primary {
-    @apply btn bg-forest-900 text-cream-50 hover:bg-forest-700 active:translate-y-px;
+    @apply btn bg-forest-600 text-white hover:bg-forest-700 active:translate-y-px;
   }
   .btn-secondary {
-    @apply btn border border-forest-900/15 bg-white/70 text-forest-900 hover:border-forest-900/40 hover:bg-white active:translate-y-px;
+    @apply btn border border-ink-200 bg-white text-ink-900 hover:border-ink-300 hover:bg-cream-100 active:translate-y-px;
   }
   .btn-ghost {
-    @apply btn text-forest-900 hover:bg-forest-900/5;
+    @apply btn text-ink-900 hover:bg-cream-200;
   }
   .btn-light {
-    @apply btn bg-cream-50 text-forest-900 hover:bg-mint-100 active:translate-y-px;
+    @apply btn bg-white text-ink-900 ring-1 ring-ink-200 hover:bg-cream-100 active:translate-y-px;
   }
   .btn-mint {
-    @apply btn bg-mint-300 text-forest-900 hover:bg-mint-400 active:translate-y-px;
+    @apply btn bg-forest-600 text-white hover:bg-forest-700 active:translate-y-px;
+  }
+  .frame {
+    @apply overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-lift;
   }
   .card {
-    @apply rounded-3xl border border-forest-900/8 bg-white/80 shadow-soft;
+    @apply rounded-2xl border border-ink-100 bg-white;
   }
   .surface {
-    @apply rounded-3xl bg-white/70 ring-1 ring-forest-900/8;
+    @apply rounded-2xl bg-white ring-1 ring-ink-100;
   }
   .prose-zameel {
     @apply text-ink-700 leading-relaxed;
@@ -175,10 +178,7 @@ html[lang="ar"] {
     }
   }
   .grid-bg {
-    background-image:
-      linear-gradient(to right, rgba(17, 45, 41, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(17, 45, 41, 0.06) 1px, transparent 1px);
-    background-size: 32px 32px;
+    background-image: none;
   }
   .mask-fade-b {
     -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);

@@ -14,7 +14,7 @@ import { fontClassNames } from "@/lib/fonts";
 import "@/styles/globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#F7F7F2",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };

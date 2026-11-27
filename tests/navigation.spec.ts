@@ -55,7 +55,7 @@ test("journey explorer is keyboard operable", async ({ page }) => {
 });
 
 test("before/after comparison toggles", async ({ page }) => {
-  await page.goto("/en");
+  await page.goto("/en/how-it-works");
   const after = page.getByRole("button", { name: "With Zameel" });
   await after.scrollIntoViewIfNeeded();
   await after.click();

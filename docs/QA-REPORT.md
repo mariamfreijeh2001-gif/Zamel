@@ -56,6 +56,13 @@ Targets from the brief (Performance 90+, Accessibility 95+, SEO 95+, LCP ≤ 2.5
 - Added sections to every page: pricing comparison table, feature "before/after" comparison and sample document previews (proposal, agreement, invoice), solution "day in the life" timelines with sample dashboard snapshots, about-page markets and roadmap, contact mini-FAQ, get-started next steps, searchable FAQ and help center, filterable resources grid.
 - Verified with timed Playwright captures (dashboard advanced to the next tab after 4.6 s, comparison switched after 3.3 s, journey advanced after 5.3 s), the full test suite (88 passed) and Lighthouse spot checks after the changes.
 
+## Round 3: design-system alignment and minimal landing page
+
+- Studied labs.harmonicallylabs.com in a real browser (the host was allowed through a new personal environment) and extracted its computed design facts: Inter, text `#1D1D1F`, white and zinc-50 sections, violet `#7C3AED`, 12 to 16 px radii, pill buttons, framed product screenshots.
+- Remapped the Tailwind tokens to that system, switched the Latin font to Inter, restyled buttons, eyebrows, frames, hero, CTA band and section bands; removed dark hero/CTA blocks and the grid background.
+- Rebuilt the homepage as a minimal landing page: hero with the live dashboard bleeding off the edge, platform section with a large product image and compact feature grid, three-step "how it works" with ghost numbers, three image-led product spotlights, solutions strip, pricing cards, two-column FAQ and a contact form. Before/after and the journey moved to the how-it-works page.
+- Generated twelve illustrative product screenshots (six per language) with sample data, plus new OG images and icon in the new palette.
+
 ## Manual visual review
 
 Full-page and viewport screenshots were taken for 14 routes × 2 locales × 2 viewports (desktop 1366 px, mobile 390 px) and inspected: hero and dashboard, regional section, before/after, feature tabs, journey, solutions, why/security, pricing, FAQ, final CTA, footer, product page, solution page, article, legal page, contact form, help center, 404, mega menu, mobile drawer (EN/AR). Arabic typography (IBM Plex Sans Arabic), RTL mirroring of icons/arrows/breadcrumbs, and number direction in sample data were checked.

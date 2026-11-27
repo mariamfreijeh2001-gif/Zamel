@@ -11,8 +11,8 @@ Bilingual (English `/en`, Arabic `/ar`) marketing website for **Zameel**, a busi
 | Framework | Next.js 15 (App Router), React 19, TypeScript strict |
 | Rendering | Static generation for all 88 public pages (`generateStaticParams`), Node runtime for middleware and the lead API |
 | i18n | `next-intl` 4 with locale-prefixed routes, RTL/LTR layouts, `hreflang` and locale-aware sitemap |
-| Styling | Tailwind CSS 3 with brand tokens (deep forest `#112D29`, soft mint `#B6E5C8`, warm white `#F7F7F2`, charcoal `#202523`), logical (start/end) utilities for RTL |
-| Fonts | Manrope (Latin) and IBM Plex Sans Arabic via `next/font` (self-hosted at build) |
+| Styling | Tailwind CSS 3 with tokens aligned to the Harmonically Labs design system: white and zinc-50 surfaces, near-black text `#1D1D1F`, violet accent `#7C3AED`, 12 to 16 px radii, pill buttons; logical (start/end) utilities for RTL |
+| Fonts | Inter (Latin, matching the parent company site) and IBM Plex Sans Arabic via `next/font` (self-hosted at build) |
 | Content | Typed TypeScript content modules per locale (`src/content/{en,ar}`), Markdown for articles and legal drafts (`content/`) |
 | Icons | lucide-react |
 | Testing | Playwright (desktop + mobile projects), ESLint, TypeScript, Lighthouse |
@@ -39,6 +39,7 @@ npm run typecheck
 npm run lint
 npm test            # Playwright; starts `npm run start` if nothing is listening on :3000
 npm run og          # regenerate public/og/*.png and public/apple-icon.png (needs Chromium)
+npm run images      # regenerate public/images/{en,ar}/*.png product screenshots (sample data)
 ```
 
 ## Environment variables
@@ -63,8 +64,8 @@ content/
   resources/{en,ar}/*.md     # articles (frontmatter: title, description, date, category, readingTime, keywords, counterpart)
   legal/{en,ar}/*.md         # legal drafts with [PLACEHOLDER: …] / [يُستكمل لاحقًا: …] markers
 messages/{en,ar}.json        # small UI strings used by client components (next-intl)
-public/                      # icon.svg, apple-icon.png, og/{en,ar}.png
-scripts/                     # generate-og.mjs, screenshots.mjs
+public/                      # icon.svg, apple-icon.png, og/{en,ar}.png, images/{en,ar}/*.png (generated product screenshots)
+scripts/                     # generate-og.mjs, generate-product-images.mjs, screenshots.mjs
 src/
   app/[locale]/              # routes (home, product/[slug], solutions/[slug], how-it-works, pricing, about,
                              # contact, get-started, faq, help, resources/[slug], legal/[slug], not-found, catch-all)
@@ -94,6 +95,10 @@ docs/                        # AUDIT, DECISIONS, QA-REPORT, CLAIMS-REGISTER
 - **Sample data** in the interactive demos is in `src/content/{en,ar}/demos.ts` and is clearly fictional (labelled on the page).
 - **Autoplay:** the hero dashboard, before/after comparison and client journey animate on their own while in view. They pause on hover, click, keyboard use or `prefers-reduced-motion`, and the journey has a play/pause control. Timing constants live at the top of each component.
 - **Per-page sections to refine:** feature pages (`comparison` rows, document preview), solution pages (`dayInLife`, `snapshot`), pricing (`comparison` table), about (`markets`, `roadmap`), contact (`faqs`), get started (`nextSteps`), FAQ and help search strings, resources filter labels. All live in `src/content/{en,ar}` and are typed, so both languages must stay in sync.
+
+## Design system
+
+The visual language follows the parent company site (labs.harmonicallylabs.com): Inter, near-black text on white, zinc-50 alternating bands separated by hairlines, violet `#7C3AED` for primary buttons, links and eyebrows, pill buttons, framed product screenshots, ghost step numbers and a two-column FAQ. Tokens live in `tailwind.config.ts` under the legacy names `forest` (dark and violet scale), `mint` (violet tints), `cream` (white/zinc) and `ink` (text greys); component code uses those names throughout. Product screenshots are rendered from HTML templates with sample data by `scripts/generate-product-images.mjs` so they can be regenerated after copy or palette changes.
 
 ## Internationalization
 

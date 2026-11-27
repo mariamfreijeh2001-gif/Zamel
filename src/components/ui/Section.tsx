@@ -13,10 +13,10 @@ interface SectionProps {
 }
 
 const tones = {
-  cream: "bg-cream",
-  white: "bg-white",
-  forest: "bg-forest-900 text-cream-50",
-  mint: "bg-mint-50",
+  cream: "bg-cream-100 border-t border-ink-100/70",
+  white: "bg-white border-t border-ink-100/70",
+  forest: "bg-forest-900 text-white",
+  mint: "bg-mint-50 border-t border-ink-100/70",
 };
 
 const sizes = {
@@ -55,7 +55,7 @@ export function SectionHeading({
   return (
     <div className={cn("reveal max-w-3xl", align === "center" ? "mx-auto text-center" : "text-start", className)}>
       {eyebrow ? <p className={cn("eyebrow mb-4", light && "text-mint-300")}>{eyebrow}</p> : null}
-      <Tag id={id} className={cn(Tag === "h1" ? "text-display-lg" : "text-display-md", "font-bold", light && "text-cream-50")}>
+      <Tag id={id} className={cn(Tag === "h1" ? "text-display-lg" : "text-display-md", "font-semibold", light && "text-white")}>
         {heading}
       </Tag>
       {description ? <p className={cn("mt-5 text-lg leading-relaxed", light ? "text-cream-100/80" : "text-ink-500")}>{description}</p> : null}

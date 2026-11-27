@@ -47,7 +47,7 @@ Items that require owner approval or information before the site can go live as 
 | 20 | Application URL (`NEXT_PUBLIC_APP_URL`) | Enables Log In / sign-up CTAs; until then all CTAs request early access |
 | 21 | Public contact email and social profiles | Footer, contact page, form error fallback (hidden until set) |
 | 22 | Lead destination (`LEAD_WEBHOOK_URL`) — CRM, inbox or automation tool | `/api/lead`; without it the production form reports an error |
-| 23 | Approval of palette, typography and the code-built wordmark | `tailwind.config.ts`, `Logo.tsx`, OG images |
+| 23 | Confirm the Harmonically Labs-aligned palette (violet accent, Inter) and the code-built wordmark; supply the official logo files if any | `tailwind.config.ts`, `Logo.tsx`, OG images, `public/images` |
 | 24 | Sign-off on Arabic copy by a native marketing editor | `src/content/ar/*`, `content/*/ar/*` (an internal review pass was done; final sign-off recommended) |
 | 25 | Photography or product screenshots for solution cards | Currently abstract product vignettes (no stock photos) |
 | 26 | Article publishing cadence and authorship (Article schema currently names the organisation as author) | `content/resources` |

@@ -1,10 +1,9 @@
-import { IBM_Plex_Sans_Arabic, Manrope } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 
-export const manrope = Manrope({
+export const inter = Inter({
   subsets: ["latin"],
   variable: "--font-en",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const plexArabic = IBM_Plex_Sans_Arabic({
@@ -14,4 +13,4 @@ export const plexArabic = IBM_Plex_Sans_Arabic({
   weight: ["400", "500", "600", "700"],
 });
 
-export const fontClassNames = `${manrope.variable} ${plexArabic.variable}`;
+export const fontClassNames = `${inter.variable} ${plexArabic.variable}`;

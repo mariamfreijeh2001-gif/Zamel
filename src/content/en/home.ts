@@ -7,6 +7,7 @@ export const home: HomeContent = {
       "Manage clients, projects, proposals and invoices in one connected CRM and business management platform built for freelancers and businesses in the Middle East.",
   },
   hero: {
+    pill: "Early access · Designed for the Middle East",
     eyebrow: "Built for the way you do business",
     heading: "Your business. Better connected.",
     description:
@@ -53,6 +54,57 @@ export const home: HomeContent = {
     heading: "Everything your business needs to move forward.",
     description:
       "From your first client inquiry to the completion of a project, Zameel brings your essential business tools into one connected experience.",
+    imageAlt: "Zameel workspace showing the clients list with pipeline stages, active projects and recent activity (illustrative sample data)",
+  },
+  steps: {
+    eyebrow: "How it works",
+    heading: "From first inquiry to paid invoice.",
+    description: "Three steps. One workspace. Everything your client work needs.",
+    items: [
+      { title: "Capture and quote", description: "Log the inquiry, build a proposal from your services and share it in the client's language." },
+      { title: "Agree and deliver", description: "Record the agreement, plan the project and keep the client informed in their portal." },
+      { title: "Invoice and grow", description: "Invoice the agreed amount, track what is paid and watch the numbers build themselves." },
+    ],
+    cta: "See the full journey",
+  },
+  spotlights: {
+    eyebrow: "Product",
+    heading: "Built for the work you actually do.",
+    description: "Clear tools for quoting, delivering, getting paid and keeping clients close, designed as one workspace rather than a stack of apps.",
+    items: [
+      {
+        slug: "proposals",
+        image: "proposal",
+        eyebrow: "Proposals & quotations",
+        heading: "Proposals that are easy to say yes to.",
+        description: "Build proposals from your own services, price them in your client's currency and language, and see when they have been viewed.",
+        cta: "Explore proposals",
+        imageAlt: "A Zameel proposal for a brand identity project with line items and a total in Qatari riyals (illustrative)",
+      },
+      {
+        slug: "invoicing",
+        image: "invoice",
+        eyebrow: "Invoicing",
+        heading: "Professional invoices. Clear balances.",
+        description: "Invoices come from the amounts you agreed. Status moves from sent to paid, and outstanding balances are always in view.",
+        cta: "Explore invoicing",
+        imageAlt: "A Zameel invoice with status, due date and amount, shown next to an outstanding balance summary (illustrative)",
+      },
+      {
+        slug: "client-portal",
+        image: "portal",
+        eyebrow: "Client portal",
+        heading: "A professional space for every client.",
+        description: "Clients see proposals, agreements, project progress and invoices in one private place, in the language they prefer.",
+        cta: "Explore the client portal",
+        imageAlt: "The Zameel client portal showing a project's proposal, agreement, progress and invoice for one client (illustrative)",
+      },
+    ],
+  },
+  contact: {
+    eyebrow: "Contact",
+    heading: "Tell us about your business.",
+    description: "Request early access or ask a question. We reply in Arabic or English within two business days.",
   },
   journey: { eyebrow: "One journey. One workspace." },
   solutions: {

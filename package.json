@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "og": "node scripts/generate-og.mjs",
+    "images": "node scripts/generate-product-images.mjs",
     "screenshots": "node scripts/screenshots.mjs http://localhost:3000 screenshots",
     "check": "npm run typecheck && npm run lint && npm run build"
   },

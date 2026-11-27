@@ -13,13 +13,15 @@ interface Props {
   locale: AppLocale;
   data: DashboardDemo;
   previews: FeaturePreview[];
+  /** Render without the outer surface and disclaimer (the parent provides the frame). */
+  bare?: boolean;
 }
 
 const tabKeys = ["overview", "clients", "projects", "invoices", "calendar"] as const;
 const AUTOPLAY_MS = 4200;
 type TabKey = (typeof tabKeys)[number];
 
-export function HeroDashboard({ locale, data, previews }: Props) {
+export function HeroDashboard({ locale, data, previews, bare = false }: Props) {
   const [tab, setTab] = useState<TabKey>("overview");
   const [mounted, setMounted] = useState(false);
   const [highlight, setHighlight] = useState(0);
@@ -57,7 +59,7 @@ export function HeroDashboard({ locale, data, previews }: Props) {
 
   return (
     <div className="relative" dir={rtl ? "rtl" : "ltr"} ref={rootRef} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setUserPaused(true)}>
-      <div className="surface overflow-hidden bg-white shadow-lift ring-forest-900/10">
+      <div className={cn("overflow-hidden bg-white", !bare && "surface shadow-lift")}>
         {/* Window chrome */}
         <div className="flex items-center justify-between gap-3 border-b border-forest-900/8 bg-cream-100 px-4 py-2.5">
           <div className="flex items-center gap-3">
@@ -116,12 +118,12 @@ export function HeroDashboard({ locale, data, previews }: Props) {
                   }}
                   className={cn(
                     "relative shrink-0 overflow-hidden whitespace-nowrap rounded-lg px-3 py-1.5 text-start text-xs font-medium transition-colors",
-                    selected ? "bg-forest-900 text-cream-50" : "text-ink-500 hover:bg-forest-900/5 hover:text-forest-900",
+                    selected ? "bg-mint-100 text-forest-700" : "text-ink-500 hover:bg-cream-200 hover:text-ink-900",
                   )}
                 >
                   {label}
                   {selected && autoplay ? (
-                    <span key={tab} className="absolute inset-x-0 bottom-0 h-0.5 origin-start animate-grow-x bg-mint-400" style={{ animationDuration: `${AUTOPLAY_MS}ms`, animationTimingFunction: "linear" }} aria-hidden="true" />
+                    <span key={tab} className="absolute inset-x-0 bottom-0 h-0.5 origin-start animate-grow-x bg-forest-600" style={{ animationDuration: `${AUTOPLAY_MS}ms`, animationTimingFunction: "linear" }} aria-hidden="true" />
                   ) : null}
                 </button>
               );
@@ -135,7 +137,7 @@ export function HeroDashboard({ locale, data, previews }: Props) {
               <div className="flex items-end justify-between">
                 <div>
                   <p className="text-sm font-semibold text-forest-900">{data.title}</p>
-                  <p className="text-[11px] text-ink-400">{data.subtitle}</p>
+                  <p className="text-[11px] text-ink-500">{data.subtitle}</p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-100 px-2 py-0.5 text-[10px] font-semibold text-forest-700">
                   <span className="relative flex h-1.5 w-1.5">
@@ -194,7 +196,7 @@ export function HeroDashboard({ locale, data, previews }: Props) {
                         <span className="min-w-0 flex-1 leading-snug">
                           <span className="font-semibold text-ink-900">{a.who}</span> <span className="text-ink-500">{a.what}</span>
                         </span>
-                        <span className="shrink-0 text-[10px] text-ink-400">{a.when}</span>
+                        <span className="shrink-0 text-[10px] text-ink-500">{a.when}</span>
                       </li>
                     ))}
                   </ul>
@@ -230,7 +232,7 @@ export function HeroDashboard({ locale, data, previews }: Props) {
               <ul className="mt-3 space-y-2" role="list">
                 {data.appointments.map((a) => (
                   <li key={a.title + a.time} className="flex items-center gap-3 rounded-xl bg-cream-100 p-3 ring-1 ring-forest-900/5">
-                    <span className="w-16 shrink-0 rounded-lg bg-forest-900 px-2 py-1 text-center text-[11px] font-semibold text-cream-50 tabular-nums">{a.time}</span>
+                    <span className="w-16 shrink-0 rounded-lg bg-mint-100 px-2 py-1 text-center text-[11px] font-semibold text-forest-700 tabular-nums">{a.time}</span>
                     <span className="min-w-0">
                       <span className="block text-xs font-semibold text-ink-900">{a.title}</span>
                       <span className="block text-[11px] text-ink-500">{a.client}</span>
@@ -243,7 +245,7 @@ export function HeroDashboard({ locale, data, previews }: Props) {
           </div>
         </div>
       </div>
-      <p className="mt-3 text-center text-xs text-ink-400">{data.disclaimer}</p>
+      {bare ? <p className="sr-only">{data.disclaimer}</p> : <p className="mt-3 text-center text-xs text-ink-400">{data.disclaimer}</p>}
     </div>
   );
 }

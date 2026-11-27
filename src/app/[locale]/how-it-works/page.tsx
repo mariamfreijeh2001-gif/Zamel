@@ -10,6 +10,7 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Icon } from "@/components/ui/Icon";
 import { JourneyExplorer } from "@/components/demos/JourneyExplorer";
+import { BeforeAfter } from "@/components/demos/BeforeAfter";
 import { ItemGrid } from "@/components/sections/Cards";
 import { FinalCta } from "@/components/sections/FinalCta";
 
@@ -69,9 +70,22 @@ export default async function HowItWorksPage({ params }: { params: LocaleParams 
         </ol>
       </Section>
 
-      <Section tone="forest" size="lg" labelledBy="principles-heading">
-        <SectionHeading id="principles-heading" heading={h.principles.heading} light />
-        <ItemGrid items={h.principles.items} className="mt-12" light />
+      <Section tone="cream" size="lg" labelledBy="problem-heading">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="reveal">
+            <h2 id="problem-heading" className="text-display-md font-semibold">
+              {c.home.problem.heading}
+            </h2>
+            <p className="mt-6 text-lg font-medium leading-relaxed text-ink-700">{c.home.problem.lead}</p>
+            <p className="mt-4 leading-relaxed text-ink-500">{c.home.problem.description}</p>
+          </div>
+          <BeforeAfter locale={locale} data={c.beforeAfter} />
+        </div>
+      </Section>
+
+      <Section tone="white" size="lg" labelledBy="principles-heading">
+        <SectionHeading id="principles-heading" heading={h.principles.heading} />
+        <ItemGrid items={h.principles.items} className="mt-12" />
       </Section>
 
       <FinalCta heading={h.cta.heading} description={h.cta.description} primary={h.cta.primary} secondary={h.cta.secondary} />

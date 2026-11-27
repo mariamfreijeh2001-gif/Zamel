@@ -38,26 +38,26 @@ export default async function PricingPage({ params }: { params: LocaleParams }) 
       <PageHero eyebrow={p.eyebrow} heading={p.heading} description={p.description} breadcrumbs={<Breadcrumbs items={[{ label: c.common.breadcrumbHome, href: "/" }, { label: c.nav.pricing }]} />} />
 
       <Section tone="cream" size="sm" className="pt-0">
-        <p className="reveal mx-auto mb-10 max-w-2xl rounded-2xl bg-amber-100 px-5 py-3 text-center text-sm text-amber-600 ring-1 ring-amber/30">{p.pendingNote}</p>
+        <p className="reveal mx-auto mb-10 max-w-2xl rounded-2xl border border-ink-100 bg-white px-5 py-3 text-center text-sm text-ink-500">{p.pendingNote}</p>
         <div className="grid gap-5 lg:grid-cols-3">
           {p.tiers.map((tier, i) => (
             <div
               key={tier.id}
-              className={cn("reveal flex flex-col rounded-3xl p-7 ring-1", tier.featured ? "bg-forest-900 text-cream-50 ring-forest-900 shadow-lift lg:-my-3 lg:py-10" : "bg-white ring-forest-900/8")}
+              className={cn("reveal flex flex-col rounded-2xl bg-white p-7 ring-1", tier.featured ? "ring-forest-600 shadow-lift lg:-my-3 lg:py-10" : "ring-ink-100")}
               style={{ transitionDelay: `${i * 70}ms` }}
             >
-              <h2 className={cn("text-2xl font-bold", tier.featured ? "text-cream-50" : "text-forest-900")}>{tier.name}</h2>
-              <p className={cn("mt-1 text-sm font-medium", tier.featured ? "text-mint-300" : "text-forest-600")}>{tier.audience}</p>
-              <p className={cn("mt-4 text-sm leading-relaxed", tier.featured ? "text-cream-100/75" : "text-ink-500")}>{tier.description}</p>
+              <h2 className="text-2xl font-semibold text-ink-900">{tier.name}</h2>
+              <p className="mt-1 text-sm font-medium text-forest-600">{tier.audience}</p>
+              <p className="mt-4 text-sm leading-relaxed text-ink-500">{tier.description}</p>
               <ul className="mt-6 flex-1 space-y-2.5" role="list">
                 {tier.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-2.5 text-sm">
-                    <Check className={cn("mt-0.5 h-4 w-4 shrink-0", tier.featured ? "text-mint-300" : "text-forest-600")} aria-hidden="true" />
-                    <span className={tier.featured ? "text-cream-100" : "text-ink-700"}>{h}</span>
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" aria-hidden="true" />
+                    <span className="text-ink-700">{h}</span>
                   </li>
                 ))}
               </ul>
-              <CtaLink href="#request-pricing" variant={tier.featured ? "mint" : "secondary"} className="mt-8 w-full">
+              <CtaLink href="#request-pricing" variant={tier.featured ? "primary" : "secondary"} className="mt-8 w-full">
                 {tier.cta}
               </CtaLink>
             </div>

@@ -177,6 +177,7 @@ export interface FeaturePreview {
 export interface HomeContent {
   meta: Meta;
   hero: {
+    pill: string;
     eyebrow: string;
     heading: string;
     description: string;
@@ -186,7 +187,10 @@ export interface HomeContent {
   };
   regional: { heading: string; description: string; items: Item[] };
   problem: { heading: string; lead: string; description: string };
-  features: { eyebrow: string; heading: string; description: string };
+  features: { eyebrow: string; heading: string; description: string; imageAlt: string };
+  steps: { eyebrow: string; heading: string; description: string; items: { title: string; description: string }[]; cta: string };
+  spotlights: { eyebrow: string; heading: string; description: string; items: { slug: FeatureSlug; image: "proposal" | "invoice" | "portal" | "calendar" | "clients"; eyebrow: string; heading: string; description: string; cta: string; imageAlt: string }[] };
+  contact: { eyebrow: string; heading: string; description: string };
   journey: { eyebrow: string };
   solutions: { eyebrow: string; heading: string; description: string };
   why: { eyebrow: string; heading: string; description: string; items: Item[] };
@@ -206,6 +210,7 @@ export interface NavContent {
   login: string;
   getStarted: string;
   earlyAccess: string;
+  bookDemo: string;
   switchLocale: string;
   switchLocaleShort: string;
   openMenu: string;

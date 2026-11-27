@@ -46,21 +46,16 @@ export default async function SolutionPage({ params }: { params: SlugParams }) {
         ])}
       />
       <PageHero
-        tone="forest"
         eyebrow={solution.hero.eyebrow}
         heading={solution.hero.heading}
         description={solution.hero.description}
         align="start"
-        breadcrumbs={
-          <div className="[&_a]:text-cream-100/70 [&_a:hover]:text-cream-50 [&_span]:text-cream-50 [&_svg]:text-cream-100/40 text-cream-100/70">
-            <Breadcrumbs items={[{ label: c.common.breadcrumbHome, href: "/" }, { label: c.nav.solutions, href: "/solutions" }, { label: solution.name }]} />
-          </div>
-        }
+        breadcrumbs={<Breadcrumbs items={[{ label: c.common.breadcrumbHome, href: "/" }, { label: c.nav.solutions, href: "/solutions" }, { label: solution.name }]} />}
       >
-        <CtaLink href={signupUrl ?? "/get-started"} variant="mint" arrow>
+        <CtaLink href={signupUrl ?? "/get-started"} arrow>
           {signupUrl ? c.common.getStarted : c.common.requestEarlyAccess}
         </CtaLink>
-        <CtaLink href="/product" variant="light" className="bg-transparent text-cream-50 ring-1 ring-cream-50/30 hover:bg-cream-50/10 hover:text-cream-50">
+        <CtaLink href="/product" variant="secondary">
           {c.common.explorePlatform}
         </CtaLink>
       </PageHero>
