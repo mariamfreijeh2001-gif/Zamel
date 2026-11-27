@@ -10,7 +10,8 @@ export const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   variable: "--font-ar",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  // Two weights keep the preload budget small; 500/700 fall back to the nearest face.
+  weight: ["400", "600"],
 });
 
 export const fontClassNames = `${inter.variable} ${plexArabic.variable}`;

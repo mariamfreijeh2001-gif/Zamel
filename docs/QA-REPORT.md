@@ -62,6 +62,7 @@ Targets from the brief (Performance 90+, Accessibility 95+, SEO 95+, LCP ≤ 2.5
 - Remapped the Tailwind tokens to that system, switched the Latin font to Inter, restyled buttons, eyebrows, frames, hero, CTA band and section bands; removed dark hero/CTA blocks and the grid background.
 - Rebuilt the homepage as a minimal landing page: hero with the live dashboard bleeding off the edge, platform section with a large product image and compact feature grid, three-step "how it works" with ghost numbers, three image-led product spotlights, solutions strip, pricing cards, two-column FAQ and a contact form. Before/after and the journey moved to the how-it-works page.
 - Generated twelve illustrative product screenshots (six per language) with sample data, plus new OG images and icon in the new palette.
+- Homepage LCP was bimodal (1.1 s or 3 s+) after the redesign because five preloaded font files competed on the critical path; the Arabic font now ships two weights (three preloads in total) and four consecutive mobile runs scored 98–99 with LCP 1.1 s. Arabic home: 96–98, LCP 1.2 s, CLS 0. Full Playwright suite: 88 passed.
 
 ## Manual visual review
 
